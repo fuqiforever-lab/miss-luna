@@ -38,3 +38,19 @@ body{background:radial-gradient(circle at 8% 12%,#fff0e8,transparent 25%),radial
 @keyframes rewardPop{50%{transform:scale(1.07)}}
 @media(max-width:700px){.app-shell{padding:15px 13px 22px}.welcome{padding:16px}.teacher-panel{min-height:320px}.teacher-art{height:250px}.lesson-panel,.play-section{padding:17px}.game-card{min-height:108px}.game-card span{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* Elements used by the rebuilt adventure page */
+.scene-label{position:absolute;top:15px;left:16px;z-index:5;background:#ffffffc9;border:1px solid #fff;border-radius:22px;padding:7px 11px;color:#7e6ba9;font-size:9px;font-weight:900;letter-spacing:1px}
+.planet{position:absolute;z-index:2;filter:drop-shadow(0 5px 5px #7865a52b);animation:adventureFloat 4s ease-in-out infinite}
+.planet-one{right:12%;top:24%;font-size:37px}.planet-two{left:12%;top:39%;font-size:24px;animation-delay:1s}
+.panel-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mission-tag{display:inline-block;background:#f1edff;color:#7d68bb;border-radius:22px;padding:6px 10px;font-size:9px;font-weight:900;letter-spacing:.7px}
+.lesson-step{font-size:9px;font-weight:900;letter-spacing:1px;color:#a69ab1}
+.game-instruction-row{margin-top:9px}
+.game-instruction{font-weight:800;letter-spacing:.2px}
+.game-instruction strong{display:block;font-size:16px;margin-top:3px}
+.game-card small{font-size:9px;color:#a397ae}
+.footer-card{display:flex;align-items:center;gap:12px;background:#fff9e9;border:1px solid #f6edce;border-radius:18px;padding:12px 16px;margin-top:17px}
+.footer-card>span:first-child{font-size:27px}.footer-card b{font-size:12px;color:#8b7044}.footer-card p{font-size:10px;color:#aa9878;margin:2px 0 0}.footer-card .rainbow{margin-left:auto;font-size:25px}
+.star-reward{white-space:nowrap}
+@media(max-width:700px){.topbar{gap:7px;flex-wrap:wrap}.star-reward{margin-left:auto}.scene-label{font-size:8px}.planet-one{right:8%;top:24%}.game-instruction strong{font-size:14px}}
