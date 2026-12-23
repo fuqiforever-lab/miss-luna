@@ -383,3 +383,19 @@
   background-position:center center!important;
  }
 }
+
+/* Consistent illustrated art in all story actors and answer choices */
+.story-stage .actor-art svg{width:clamp(72px,10vw,112px);height:clamp(72px,10vw,112px);overflow:visible}
+.story-stage .actor{filter:drop-shadow(0 10px 8px #2b1d3b55)}
+.action-card .action-emoji{display:flex;align-items:center;justify-content:center;min-height:76px}
+.action-card .action-emoji svg{width:clamp(66px,8vw,88px);height:clamp(62px,7vw,82px);overflow:visible}
+.storybook-moment .storybook-art{display:flex;justify-content:center;align-items:center}
+.storybook-moment .storybook-art svg{width:clamp(74px,9vw,108px);height:clamp(74px,9vw,108px)}
+.action-card{min-height:138px}
+.action-card b{font-size:clamp(15px,2vw,19px)}
+.action-card small{font-size:clamp(12px,1.5vw,15px)}
+@media(max-width:680px){
+ .story-stage .actor-art svg{width:64px;height:64px}
+ .action-card .action-emoji svg{width:58px;height:56px}
+ .action-card{min-height:116px;padding:8px 5px}
+}
