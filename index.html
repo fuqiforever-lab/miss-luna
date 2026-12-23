@@ -2,49 +2,42 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8ed8c1"><meta name="description" content="Playful bilingual English adventures with Miss Luna.">
-<title>Miss Luna's Wonder World</title>
+<meta name="theme-color" content="#342b67">
+<meta name="description" content="A magical story adventure for little English learners with Miss Luna.">
+<title>Miss Luna · The Missing Star</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="world.css?v=1">
+<link rel="stylesheet" href="world.css?v=2">
 </head>
 <body>
-<div class="game-shell">
-<header class="hud">
- <a class="logo" href="#" aria-label="Miss Luna"><span class="logo-moon">☾</span><span>Miss Luna <small>WONDER WORLD</small></span></a>
- <div class="hud-right"><div class="level-chip">🌈 小小探险家 <b>LEVEL 1</b></div><div class="star-chip">⭐ <b id="stars">0</b></div><button class="sound-toggle" id="soundToggle" aria-label="声音开关">🔊</button></div>
-</header>
-<section class="welcome-line"><div><p class="kicker">HELLO, LITTLE EXPLORER!</p><h1>今天，想去哪里玩？</h1><p>跟 Luna 一起开启奇妙英语冒险 <b>Let's go!</b></p></div><div class="rainbow-badge">✦<span>PLAY</span>✦</div></section>
-<nav class="world-nav" aria-label="选择冒险世界">
- <button class="world-tab active" data-world="forest"><span>🌳</span><b>魔法森林</b><small>Magic Forest</small></button>
- <button class="world-tab" data-world="ocean"><span>🐠</span><b>奇妙海洋</b><small>Ocean World</small></button>
- <button class="world-tab" data-world="dino"><span>🦕</span><b>恐龙山谷</b><small>Dino Valley</small><i class="lock">🔒</i></button>
- <button class="world-tab" data-world="space"><span>🚀</span><b>星际旅行</b><small>Space Trip</small><i class="lock">🔒</i></button>
-</nav>
-<main class="adventure-stage" id="stage">
- <div class="scene forest-scene" id="scene">
-  <div class="sun">☀️</div><div class="cloud cloud-one">☁️</div><div class="cloud cloud-two">☁️</div>
-  <div class="mountains"></div><div class="tree tree-left">🌲</div><div class="tree tree-right">🌳</div>
-  <div class="scene-title"><span class="location-pin">📍</span><span id="sceneName">MAGIC FOREST</span><small id="sceneSub">魔法森林</small></div>
-  <div class="scene-sparkle sparkle-one">✦</div><div class="scene-sparkle sparkle-two">✧</div>
-  <div class="luna-wrap"><div class="luna-speech" id="lunaSpeech">Hi, explorer!<small>你好呀！准备好找一找了吗？</small></div><img src="file_0000000034c881f590cef7c8f1c3efda.png" class="luna" id="luna" alt="Miss Luna"><div class="luna-name">💜 MISS LUNA</div></div>
-  <button class="scene-object object-one" data-object="butterfly" aria-label="butterfly"><span>🦋</span><small>tap!</small></button>
-  <button class="scene-object object-two" data-object="flower" aria-label="flower"><span>🌼</span><small>tap!</small></button>
-  <button class="scene-object object-three" data-object="rabbit" aria-label="rabbit"><span>🐰</span><small>tap!</small></button>
-  <div class="grass grass-front"></div><div class="path"></div>
-  <div class="scene-hint">👆 点一点场景里的朋友，听听它们说英语！</div>
- </div>
- <div class="mission-dock">
-  <div class="mission-copy"><div class="mission-label">🎯 LUNA'S LITTLE MISSION <span id="missionCount">任务 1 / 3</span></div><h2 id="missionTitle">Find the butterfly!</h2><p id="missionZh">找到蝴蝶！仔细看看森林里哪里有蝴蝶？</p><div class="mission-word" id="missionWord">🦋 <b>Butterfly</b><span>蝴蝶</span></div></div>
-  <div class="mission-actions"><button class="listen-btn" id="listenMission">🔊 听 Luna 说</button><button class="hint-btn" id="hintButton">💡 给我提示</button></div>
- </div>
- <div class="choice-area"><div class="choice-heading"><b>Which one is it?</b><span>选一选 · Choose!</span></div><div class="choice-grid" id="choices">
-  <button class="choice-card" data-answer="butterfly"><span>🦋</span><b>Butterfly</b><small>蝴蝶</small></button><button class="choice-card" data-answer="rabbit"><span>🐰</span><b>Rabbit</b><small>兔子</small></button><button class="choice-card" data-answer="flower"><span>🌼</span><b>Flower</b><small>花朵</small></button>
- </div><div class="feedback" id="feedback" aria-live="polite">找到正确的朋友，就能获得一颗星星！⭐</div></div>
-</main>
-<section class="bottom-strip"><div class="progress-block"><span>🌟 今日收集</span><div class="star-track"><div id="starProgress"></div></div><b id="starProgressText">0 / 6</b></div><div class="encourage" id="encourage">每一次尝试都很棒！ You're doing great!</div></section>
-<footer>Made with 💜 for curious little minds <span>听 · 说 · 玩 · 探索</span></footer>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Miss Luna home"><span class="brand-moon">☾</span><span>MISS LUNA <small>STORY ADVENTURES</small></span></a>
+    <div class="top-actions"><div class="chapter-pill">🌿 MAGIC FOREST <b>CHAPTER 1</b></div><div class="star-pill">⭐ <b id="starCount">0</b></div><button id="soundToggle" class="icon-btn" aria-label="Toggle sound">🔊</button></div>
+  </header>
+  <main>
+    <section class="story-heading"><div><p class="eyebrow">A LITTLE MAGICAL ADVENTURE</p><h1>The Missing Star <span>✨</span></h1><p class="subheading">寻找失踪的魔法星星 · 跟 Luna 一起帮助森林恢复光芒</p></div><div class="chapter-progress"><div class="progress-label"><span id="actLabel">冒险序幕</span><b id="progressText">0 / 5</b></div><div class="progress-rail"><i id="progressFill"></i></div></div></section>
+    <section class="story-stage" id="storyStage">
+      <div class="sky-glow"></div><div class="moon-orb">☾</div><div class="stars-layer" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i><i>✧</i><i>✦</i><i>·</i></div>
+      <div class="distant-hills"></div><div class="forest-back"></div><div class="forest-mid"></div><div class="fireflies" aria-hidden="true"><i>✧</i><i>✦</i><i>·</i><i>✧</i><i>✦</i><i>·</i></div>
+      <div class="scene-sign"><span>📍</span><div><b id="sceneTitle">THE ENCHANTED FOREST</b><small id="sceneSubtitle">魔法森林 · 森林入口</small></div></div>
+      <div class="scene-props" id="sceneProps"></div>
+      <div class="luna-character" id="lunaCharacter"><div class="speech-bubble" id="speechBubble"><b id="speechEnglish">Hello, little explorer!</b><small id="speechChinese">你好呀，小小探险家！</small></div><img src="file_0000000034c881f590cef7c8f1c3efda.png" alt="Miss Luna" id="lunaImage"><span class="character-name">💜 MISS LUNA</span></div>
+      <div class="story-creature" id="storyCreature" aria-hidden="true"></div>
+      <div class="scene-caption" id="sceneCaption">森林里的星星不见了……我们一起找回来吧！</div>
+      <div class="sparkle-burst" id="sparkleBurst" aria-hidden="true">✨</div>
+    </section>
+    <section class="interaction-panel">
+      <div class="mission-top"><div class="mission-kicker"><span class="pulse-dot"></span><span id="missionType">STORY TIME</span><span class="mission-number" id="missionNumber">冒险准备</span></div><div class="mission-controls"><button id="replayButton" class="soft-btn">🔊 再听一次</button><button id="hintButton" class="soft-btn">💡 提示</button></div></div>
+      <h2 id="missionTitle">A star is missing!</h2><p id="missionDescription">森林里的魔法星星失去了光芒。Luna 需要一位小小探险家帮忙！</p>
+      <div class="challenge-area" id="challengeArea"><div class="intro-art">🌟</div><p class="intro-hint">准备好了吗？听听 Luna 的故事，然后一起出发！</p><button class="main-action" id="startButton">开始冒险 <span>LET'S GO →</span></button></div>
+      <div class="feedback-line" id="feedbackLine" aria-live="polite">每一次尝试都很棒！You can do it!</div>
+    </section>
+    <section class="bottom-info"><div class="chapter-steps" id="chapterSteps"><span class="step-dot active">1</span><span class="step-line"></span><span class="step-dot">2</span><span class="step-line"></span><span class="step-dot">3</span><span class="step-line"></span><span class="step-dot">4</span><span class="step-line"></span><span class="step-dot">5</span></div><p>听故事 · 找线索 · 帮助朋友 · 解开谜题 · 点亮星星</p></section>
+  </main>
+  <footer>Made with 💜 for curious little minds <span>Listen · Explore · Play · Speak</span></footer>
 </div>
-<div class="celebration" id="celebration" aria-hidden="true"><div class="celebration-card"><div class="confetti">🎉 ⭐ 🌈 ✨</div><h2>Hooray! 太棒啦！</h2><p>你完成了一个小任务！</p><button id="continueButton">继续冒险！ LET'S GO →</button></div></div>
-<script src="world.js?v=1"></script>
+<div class="toast" id="toast" role="status"></div>
+<div class="ending-overlay" id="endingOverlay"><div class="ending-card"><div class="ending-sky">🌟 ✨ 🌙 ✨ 🌟</div><p class="eyebrow">CHAPTER COMPLETE</p><h2>The forest is shining again!</h2><p>魔法森林恢复光芒啦！你和 Luna 一起完成了冒险！</p><div class="ending-reward">⭐ <b id="finalStars">0</b> MAGIC STARS ⭐</div><button id="replayChapter" class="main-action">再玩一次 <span>PLAY AGAIN ↻</span></button></div></div>
+<script src="world.js?v=2"></script>
 </body></html>
