@@ -1,56 +1,25 @@
-
-/* Playful adventure classroom refresh */
-body{background:radial-gradient(circle at 8% 12%,#fff0e8,transparent 25%),radial-gradient(circle at 92% 20%,#e8e2ff,transparent 28%),linear-gradient(135deg,#fffaf4,#f8f3ff 58%,#effbf6)}
-.app-shell{max-width:1080px;padding-top:22px}
-.topbar{margin-bottom:25px}.brand-moon{box-shadow:0 5px 12px #8872d844}
-.welcome{background:#ffffffa8;border:1px solid #f2eaf5;border-radius:22px;padding:20px 23px;margin-bottom:18px}
-.welcome h1 span{display:inline-block;background:linear-gradient(90deg,#f17e9d,#9879dc);background-clip:text;-webkit-background-clip:text;color:transparent}
-.sun-doodle{animation:adventureFloat 4s ease-in-out infinite}
-.classroom{gap:16px}
-.teacher-panel{min-height:385px;background:linear-gradient(150deg,#e9e3ff,#e6eaff 58%,#dff6f1);border:1px solid #e8def5;box-shadow:0 14px 35px #6b54851a}
-.teacher-panel:before{content:"";position:absolute;width:245px;height:245px;border-radius:50%;background:#ffffff55;left:-85px;bottom:15px;z-index:0}
-.teacher-panel:after{content:"🪐";position:absolute;right:9%;top:23%;font-size:38px;animation:adventureFloat 4s ease-in-out infinite;z-index:1}
-.teacher-art{z-index:2;animation:adventureFloat 3.4s ease-in-out infinite}
-.teacher-art.talking{animation:teacherTalk .55s ease-in-out infinite}
-.speech-bubble{top:20px;max-width:310px;padding:12px 15px;border:1px solid #f2e6f4;border-radius:18px;font-size:13px;box-shadow:0 8px 20px #6b5a871c}
-.teacher-caption{background:#ffffffb9;padding:7px 12px;border-radius:22px}
-.lesson-panel{border:1px solid #eee4f3;box-shadow:0 14px 35px #6b548510;padding:22px}
-.phrase-card{background:linear-gradient(135deg,#fff5ef,#fff0f5);border:1px solid #ffe4ed;box-shadow:inset 0 1px #fff}
-.phrase{font-size:clamp(34px,4vw,42px)}
-.listen-button,.primary-button,.secondary-button,.game-card,.clue-button{transition:transform .18s,box-shadow .18s}
-.listen-button:hover,.primary-button:hover,.secondary-button:hover,.clue-button:hover{transform:translateY(-3px);box-shadow:0 8px 18px #7962ca22}
-.play-section{border:1px solid #eee4f3;background:#ffffffed;box-shadow:0 14px 35px #6b548510}
-.game-card{min-height:125px;border:2px solid #fff;box-shadow:0 5px 12px #78638c0c}
-.game-card span{font-size:42px;transition:transform .2s}
-.game-card:hover span{transform:scale(1.16) rotate(-7deg)}
-.game-card.correct{border-color:#72cda0;box-shadow:0 0 0 4px #72cda022;animation:rewardPop .45s}
-.game-card.wrong{border-color:#ff9cad}
-.game-feedback{font-size:13px;min-height:22px}
-.star-reward{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:7px 12px;border-radius:22px;background:#fff8df;color:#9a7837;font-size:12px;font-weight:900}
-.adventure-progress{background:#fff;border:1px solid #f0e8f0;border-radius:18px;padding:11px 15px;margin:0 0 17px;box-shadow:0 7px 20px #5e467408}
-.adventure-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#857695;margin-bottom:7px}
-.progress-track{height:8px;background:#eee8f5;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ff9cb7,#a18be9,#76d7b0);border-radius:20px;transition:width .45s}
-.repeat-challenge{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;background:#effaf4;color:#458b70;padding:10px 12px;text-align:left;font:900 12px Nunito,sans-serif;cursor:pointer}
-.repeat-challenge small{display:block;margin:3px 0 0 25px;color:#83a995;font-size:10px}
-@keyframes adventureFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes teacherTalk{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.015)}}
-@keyframes rewardPop{50%{transform:scale(1.07)}}
-@media(max-width:700px){.app-shell{padding:15px 13px 22px}.welcome{padding:16px}.teacher-panel{min-height:320px}.teacher-art{height:250px}.lesson-panel,.play-section{padding:17px}.game-card{min-height:108px}.game-card span{font-size:36px}}
+/* Miss Luna: playful bilingual adventure classroom */
+:root{--ink:#493b63;--purple:#8068ce;--pink:#f27fa2;--muted:#94889f;--cream:#fff8f1}
+body{background:radial-gradient(circle at 8% 18%,#ffe8df 0,transparent 25%),radial-gradient(circle at 92% 8%,#e8e1ff 0,transparent 28%),linear-gradient(135deg,#fffaf4,#f8f2ff 58%,#effbf6)}
+.app-shell{max-width:1120px;padding:20px 25px 32px}
+.topbar{margin-bottom:20px}.topbar-right{display:flex;align-items:center;gap:9px}.level-pill{background:#fff;border:1px solid #eee6f4;border-radius:22px;padding:8px 12px;font-size:11px;font-weight:900;color:#77668f}.star-reward{display:inline-flex;gap:5px;align-items:center;background:#fff5d9;color:#9a7837;border-radius:22px;padding:8px 13px;font-size:13px;font-weight:900}
+.welcome{background:#ffffffc9;border:1px solid #f1e7f2;border-radius:24px;padding:19px 23px;margin-bottom:14px;box-shadow:0 9px 24px #6b54850b}.welcome h1{font-size:clamp(24px,3.8vw,36px)}.welcome h1 span{display:block;color:#e982a2;font-size:.72em;margin-top:4px}.welcome-copy{font-weight:800}.welcome-art{font-size:43px;animation:floaty 4s ease-in-out infinite}
+.adventure-progress{background:#fff;border:1px solid #f0e8f0;border-radius:17px;padding:11px 15px;margin-bottom:16px;box-shadow:0 7px 20px #5e467408}.adventure-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#857695;margin-bottom:7px}.progress-track{height:9px;background:#eee8f5;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ff9cb7,#a18be9,#76d7b0);border-radius:20px;transition:width .45s}
+.mission-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:17px}
+.teacher-panel,.lesson-panel,.explore-section,.game-section{border:1px solid #eee5f2;border-radius:25px;background:#ffffffed;box-shadow:0 13px 32px #5e46740d}
+.teacher-panel{position:relative;min-height:420px;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;padding:17px;background:radial-gradient(circle at 50% 52%,#fff9 0 20%,transparent 48%),linear-gradient(150deg,#e9e3ff,#e6eaff 58%,#dff6f1)}
+.teacher-panel:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#ffffff4c;left:-80px;bottom:15px}.teacher-art{display:block;position:relative;z-index:2;width:min(100%,260px);height:300px;object-fit:contain;object-position:center bottom;margin-top:52px;filter:drop-shadow(0 9px 10px #59407824);animation:floaty 3.5s ease-in-out infinite;transform-origin:50% 100%}.teacher-art.talking{animation:talk .55s ease-in-out infinite}
+.scene-label{position:absolute;top:15px;left:15px;z-index:4;background:#ffffffd9;border:1px solid white;border-radius:22px;padding:7px 10px;color:#7e6ba9;font-size:9px;font-weight:900;letter-spacing:.5px}.floating-planet{position:absolute;z-index:1;filter:drop-shadow(0 5px 5px #7865a52b);animation:floaty 4s ease-in-out infinite}.planet-a{right:11%;top:24%;font-size:42px}.planet-b{left:12%;top:42%;font-size:27px;animation-delay:1s}
+.speech-bubble{position:absolute;top:58px;left:17px;right:17px;z-index:5;max-width:310px;margin:auto;background:#fff;border:1px solid #f2e6f4;border-radius:18px;padding:11px 13px;text-align:center;font-size:13px;line-height:1.5;font-weight:900;box-shadow:0 8px 20px #6b5a871c}.speech-bubble span{color:#a18eaa;font-size:11px}.teacher-caption{position:relative;z-index:4;background:#ffffffc9;padding:7px 12px;border-radius:22px;font-size:11px;font-weight:900;color:#77678f}.online-dot{display:inline-block;width:7px;height:7px;background:#65c99c;border-radius:50%;margin-right:5px}
+.lesson-panel{padding:21px;display:flex;flex-direction:column}.panel-topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.mission-tag{background:#f1edff;color:#7d68bb;border-radius:22px;padding:6px 10px;font-size:9px;font-weight:900}.lesson-step{font-size:9px;font-weight:900;letter-spacing:1px;color:#a69ab1}.lesson-panel>.eyebrow{margin-bottom:4px}.lesson-panel h2{font-size:24px;margin:0 0 10px;font-weight:900}
+.word-stage{position:relative;flex:1;min-height:210px;border-radius:22px;background:linear-gradient(145deg,#fff5ed,#fff0f6 55%,#f2efff);border:1px solid #ffe4ed;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;text-align:center;overflow:hidden}.word-stage:before,.word-stage:after{content:"✦";position:absolute;color:#f6c6d8;font-size:25px}.word-stage:before{left:17px;top:14px}.word-stage:after{right:18px;bottom:13px}.word-emoji{font-size:53px;filter:drop-shadow(0 5px 5px #8d709522);animation:floaty 3s ease-in-out infinite}.word-english{font-size:clamp(30px,4vw,40px);font-weight:900;color:#7657bc;margin:3px 0}.word-chinese{font-size:18px;font-weight:900;color:#e17c9a}.word-tip{font-size:12px;color:#8e8298;margin:8px 0 0;font-weight:800}
+.lesson-controls{display:flex;gap:9px;margin-top:13px}.listen-button,.primary-button,.secondary-button,.repeat-challenge,.clue-button{border:0;border-radius:14px;font:900 12px Nunito,sans-serif;cursor:pointer;transition:transform .16s,box-shadow .16s}.listen-button{flex:1;background:#8068ce;color:white;padding:13px;box-shadow:0 5px 13px #8068ce33}.secondary-button{background:#f0ebfb;color:#7866ae;padding:13px}.lesson-bottom{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:9px}.repeat-challenge{text-align:left;background:#effaf4;color:#458b70;padding:10px 12px}.repeat-challenge span{display:block;font-size:9px;font-weight:700;color:#83a995;margin-top:3px}.primary-button{background:#f18ba8;color:white;padding:12px 15px;box-shadow:0 5px 12px #f18ba833}.voice-note{text-align:center;font-size:10px;color:#a399aa;margin:10px 0 0;min-height:14px}
+.explore-section,.game-section{margin-top:17px;padding:20px 22px}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-heading .eyebrow{margin-bottom:4px}.section-heading h2{font-size:21px;margin:0;font-weight:900}.section-heading p:not(.eyebrow){font-size:11px;color:#9a8da4;margin:4px 0 0}.section-mascot{font-size:32px;background:#f6f0ff;border-radius:15px;padding:8px}
+.explore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.explore-card{position:relative;overflow:hidden;min-height:145px;border:2px solid transparent;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-family:Nunito,sans-serif;color:#635476;transition:transform .18s,box-shadow .18s}.explore-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 18px #66508017}.explore-emoji{font-size:42px;transition:transform .2s}.explore-card:hover .explore-emoji{transform:scale(1.18) rotate(-8deg)}.explore-card b{font-size:14px}.explore-card small{font-size:11px;color:#95889f}.explore-card em{font-size:9px;font-style:normal;font-weight:900;opacity:.65;margin-top:5px}.moon-card{background:#f3efff}.rocket-card{background:#fff0ed}.earth-card{background:#eefaef}.dino-card{background:#fff7df}.explore-card.selected{border-color:#9c85df;box-shadow:0 0 0 4px #9c85df22}.explore-feedback{margin-top:11px;padding:10px 13px;border-radius:13px;background:#faf7ff;color:#796b91;font-size:11px;font-weight:900}
+.game-mission{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(100deg,#f6f1ff,#fff3ef);padding:13px 15px;border-radius:17px}.game-label{display:block;font-size:9px;letter-spacing:1px;color:#a18bb7;font-weight:900}.game-mission strong{display:block;color:#7054b7;font-size:17px;margin-top:3px}.game-mission small{display:block;color:#e17c9a;font-size:12px;font-weight:900;margin-top:2px}.clue-button{background:white;color:#765eb3;border:1px solid #eee4fa;padding:10px 12px;white-space:nowrap}.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.game-card{min-height:125px;border:2px solid #fff;border-radius:18px;background:#f8f4ff;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#6e5d87;font:900 12px Nunito;cursor:pointer;box-shadow:0 5px 12px #78638c0c;transition:transform .18s,box-shadow .18s}.game-card:nth-child(2){background:#fff3f0}.game-card:nth-child(3){background:#f0faf4}.game-card span{font-size:42px;transition:transform .2s}.game-card small{font-size:10px;color:#a397ae}.game-card:hover{transform:translateY(-3px)}.game-card.correct{border-color:#72cda0;background:#e8fbf0;box-shadow:0 0 0 4px #72cda022;animation:pop .4s}.game-card.wrong{border-color:#ff9cad;animation:shake .25s}.game-feedback{min-height:25px;margin-top:11px;text-align:center;color:#8a7c9d;font-size:12px;font-weight:900}
+footer{display:flex;justify-content:space-between;color:#aaa0b0;font-size:10px;padding:19px 5px 0}
+button:focus-visible{outline:3px solid #f3b5cd;outline-offset:3px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes talk{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.015)}}@keyframes pop{50%{transform:scale(1.07)}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:760px){.app-shell{padding:15px 13px 23px}.topbar{gap:8px;flex-wrap:wrap}.welcome{padding:16px}.welcome-art{font-size:32px}.mission-layout{grid-template-columns:1fr}.teacher-panel{min-height:340px}.teacher-art{height:250px;width:230px}.speech-bubble{top:52px}.lesson-panel{padding:17px}.word-stage{min-height:185px}.explore-section,.game-section{padding:17px}.explore-grid{grid-template-columns:repeat(2,1fr)}.explore-card{min-height:125px}.game-card{min-height:108px}.game-card span{font-size:36px}.lesson-bottom{grid-template-columns:1fr}.primary-button{padding:13px}.section-heading h2{font-size:19px}}
+@media(max-width:390px){.level-pill{font-size:10px}.brand{font-size:19px}.game-mission strong{font-size:15px}.clue-button{padding:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-
-/* Elements used by the rebuilt adventure page */
-.scene-label{position:absolute;top:15px;left:16px;z-index:5;background:#ffffffc9;border:1px solid #fff;border-radius:22px;padding:7px 11px;color:#7e6ba9;font-size:9px;font-weight:900;letter-spacing:1px}
-.planet{position:absolute;z-index:2;filter:drop-shadow(0 5px 5px #7865a52b);animation:adventureFloat 4s ease-in-out infinite}
-.planet-one{right:12%;top:24%;font-size:37px}.planet-two{left:12%;top:39%;font-size:24px;animation-delay:1s}
-.panel-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.mission-tag{display:inline-block;background:#f1edff;color:#7d68bb;border-radius:22px;padding:6px 10px;font-size:9px;font-weight:900;letter-spacing:.7px}
-.lesson-step{font-size:9px;font-weight:900;letter-spacing:1px;color:#a69ab1}
-.game-instruction-row{margin-top:9px}
-.game-instruction{font-weight:800;letter-spacing:.2px}
-.game-instruction strong{display:block;font-size:16px;margin-top:3px}
-.game-card small{font-size:9px;color:#a397ae}
-.footer-card{display:flex;align-items:center;gap:12px;background:#fff9e9;border:1px solid #f6edce;border-radius:18px;padding:12px 16px;margin-top:17px}
-.footer-card>span:first-child{font-size:27px}.footer-card b{font-size:12px;color:#8b7044}.footer-card p{font-size:10px;color:#aa9878;margin:2px 0 0}.footer-card .rainbow{margin-left:auto;font-size:25px}
-.star-reward{white-space:nowrap}
-@media(max-width:700px){.topbar{gap:7px;flex-wrap:wrap}.star-reward{margin-left:auto}.scene-label{font-size:8px}.planet-one{right:8%;top:24%}.game-instruction strong{font-size:14px}}
