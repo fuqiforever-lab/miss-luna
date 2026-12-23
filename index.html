@@ -26,7 +26,7 @@
     <section class="classroom">
       <div class="teacher-panel">
         <div class="scene-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i></div>
-        <div class="teacher" id="teacher" aria-label="Miss Luna, your friendly English teacher">
+        <div class="teacher" id="teacher" role="img" aria-label="Illustrated Miss Luna, a friendly English teacher">
           <div class="teacher-shadow"></div>
           <div class="hair hair-back"></div>
           <div class="body">
@@ -57,11 +57,11 @@
           <p class="phrase-label">LET'S SAY IT</p>
           <p class="phrase" id="phrase">Hello!</p>
           <p class="translation" id="translation">你好！</p>
-          <button class="listen-button" id="listenButton"><span>🔊</span> Listen to Miss Luna</button>
+          <button class="listen-button" id="listenButton" type="button"><span>🔊</span> Listen to Miss Luna</button>
         </div>
         <div class="lesson-controls">
-          <button class="secondary-button" id="slowerButton">🐢 Slowly</button>
-          <button class="primary-button" id="nextButton">Next phrase <span>→</span></button>
+          <button class="secondary-button" id="slowerButton" type="button">🐢 Slowly</button>
+          <button class="primary-button" id="nextButton" type="button">Next phrase <span>→</span></button>
         </div>
         <p class="voice-note" id="voiceNote" aria-live="polite">Tap the speaker to hear the English.</p>
       </div>
@@ -69,7 +69,7 @@
 
     <section class="play-section">
       <div class="section-heading"><div><p class="eyebrow">LET'S PLAY</p><h2>Find the happy thing!</h2></div><span class="tiny-star">✨</span></div>
-      <p class="game-instruction">Miss Luna says: <strong id="gamePrompt">Can you find the cat?</strong></p>
+      <div class="game-instruction-row"><p class="game-instruction">Miss Luna says: <strong id="gamePrompt">Can you find the cat?</strong></p><button class="clue-button" id="gameListenButton" type="button" aria-label="Hear the clue again">🔊 Hear it</button></div>
       <div class="game-grid" id="gameGrid">
         <button class="game-card" data-answer="dog"><span>🐶</span><b>Dog</b></button>
         <button class="game-card" data-answer="cat"><span>🐱</span><b>Cat</b></button>
