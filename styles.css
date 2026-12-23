@@ -29,3 +29,10 @@
 @keyframes gentleBlink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.12)}}
 @keyframes mouthTalk{from{transform:scaleY(.65)}to{transform:scaleY(1.25)}}
 @media(max-width:420px){.game-instruction-row{align-items:flex-start}.game-instruction{line-height:1.5}.clue-button{padding:8px 9px}.game-card{min-height:100px}}
+
+
+/* New standalone Miss Luna character artwork */
+.teacher-art{display:block;position:relative;z-index:2;width:min(100%,255px);height:285px;object-fit:contain;object-position:center bottom;margin-top:48px;filter:drop-shadow(0 9px 10px #59407824);animation:float 3.5s ease-in-out infinite;transform-origin:50% 100%}
+.teacher-panel .speech-bubble{top:18px;z-index:4}
+.teacher-panel .teacher-caption{z-index:4}
+@media(max-width:700px){.teacher-art{height:260px;width:min(100%,230px);margin-top:48px}}
