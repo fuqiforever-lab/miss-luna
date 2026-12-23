@@ -25,13 +25,38 @@ async function speakBeat(s){await speakPair(s.zh,s.en);if(s.questionZh&&s.questi
 function renderBeat(){const s=story[beatIndex];setScene(s);setLunaPose(s.kind==="mystery"?"thinking":s.kind==="find"||s.kind==="final"?"pointing":s.kind==="ending"?"happy":"wave");updateProgress();$("storyBeat").textContent=s.place;$("storyMode").textContent=s.kind==="story"?"THE STORY":s.kind==="ending"?"HAPPY ENDING":"LET'S HELP";$("speakerAvatar").textContent=s.speaker==="Luna"?"💜":s.speaker==="Pip the Fox"?"🦊":s.speaker==="Baby Dragon"?"🐉":"🌟";$("storyEnglish").textContent=s.zh;$("storyChinese").textContent=s.en;$("storyDirection").textContent=s.direction;$("sceneNarration").textContent=s.place;setLuna(s.speaker==="Luna"?s.zh:s.speaker==="Pip the Fox"?"帮帮我，好吗？":s.speaker==="Baby Dragon"?"我迷路了……":"快看，我们发现了什么！",s.speaker==="Luna"?s.en:s.speaker==="Pip the Fox"?"Help me, please!":s.speaker==="Baby Dragon"?"I'm lost…":"Look what we found!",s.kind==="mystery"?"thinking":s.kind==="find"||s.kind==="final"?"pointing":"");setLunaPose(s.kind==="mystery"?"thinking":s.kind==="find"||s.kind==="final"?"pointing":s.kind==="ending"?"celebrate":"wave");$("replayButton").onclick=()=>s.kind==="ending"?speakPair(s.zh,s.en):speakBeat(s);const zone=$("interactionZone");zone.innerHTML="";if(s.kind==="story"){if(!storyStarted){const b=makeButton("和 Luna 一起出发","LET'S GO ✨");b.onclick=startAdventure;zone.append(b);}else{zone.innerHTML="<span class='auto-story'>Luna 正在带你继续冒险… ✨</span>";}return;}if(s.kind==="ending"){const b=makeButton("和大家一起庆祝","CELEBRATE 🌟");b.onclick=finish;zone.append(b);if(storyStarted)speakPair(s.zh,s.en);return;}s.options.forEach((o,i)=>{const b=document.createElement("button");b.className="action-card";b.innerHTML='<span class="action-emoji">'+o[0]+'</span><b>'+o[1]+'</b><small>'+o[2]+'</small>';b.onclick=()=>choose(i);zone.append(b);});}
 function makeButton(label,sub){const b=document.createElement("button");b.className="main-action";b.innerHTML=label+' <span>'+sub+'</span>';return b;}
 function startAdventure(){storyStarted=true;$("interactionZone").innerHTML="<span class='auto-story'>Luna 正在讲述故事… ✨</span>";speakBeat(story[0]).then(()=>{if(storyStarted&&beatIndex===0)nextBeat();});}
-function nextBeat(){if(beatIndex<story.length-1){beatIndex++;renderBeat();removeLunaBackdrop();let idlePose=0;setInterval(()=>{if(!storyStarted)return;const wrap=$("lunaWrap");if(wrap.classList.contains("talking")||wrap.classList.contains("happy")||wrap.classList.contains("thinking")||wrap.classList.contains("pointing"))return;const poses=["wave","listening","curious"];wrap.classList.remove("wave","listening","curious");wrap.classList.add(poses[idlePose++%poses.length]);},4200);const s=story[beatIndex];if(s.kind!=="ending")speakBeat(s);}}
+function nextBeat(){if(beatIndex<story.length-1){beatIndex++;renderBeat();removeLunaBackdrop();const s=story[beatIndex];if(s.kind!=="ending")speakBeat(s);}}
 async function choose(n){const s=story[beatIndex],buttons=[...$("interactionZone").querySelectorAll(".action-card")];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");});if(n!==s.correct){$("storyFeedback").textContent="没关系，我们再仔细看看。Luna 会陪着你。";setLuna("我们一起找找看！","Let's look together!","thinking");await speakPair("没关系，我们一起找找看。","Let's look together. Try again!");buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong","correct")});return;}stars++;$("starCount").textContent=stars;const answer=s.options[s.correct];$("storyFeedback").textContent="✨ "+answer[2]+" · "+answer[1];setLuna(s.successZh,s.successEn,"happy");$("sceneNarration").textContent=s.feedback;const light=$("storyLight");light.classList.remove("burst");void light.offsetWidth;light.classList.add("burst");$("interactionZone").innerHTML="<span class='auto-story'>太棒了！Luna 正在带你进入下一段故事… ✨</span>";await speakPair("答对啦！答案是"+answer[2]+"。","That is correct! The answer is "+answer[1]+".");await speakPair(s.successZh,s.successEn);if(beatIndex<story.length-1){await new Promise(r=>setTimeout(r,900));nextBeat();}}
 function finish(){$("finalStars").textContent=stars;$("endingOverlay").classList.add("show");setLuna("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!","happy");speakPair("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!");}
-function setLunaPose(pose){const wrap=$("lunaWrap");wrap.classList.remove("wave","listening","curious","celebrate");wrap.classList.add(pose||"wave");}
+const LUNA_SPRITES={
+  standing:"standing",wave:"greeting",listening:"thinking",curious:"looking_with_magnifier",
+  thinking:"thinking",pointing:"pointing",happy:"celebrating",celebrate:"celebrating",
+  rescue:"kneeling",running:"running",map:"reading_map",star:"showing_star",friend:"hugging_rabbit"
+};
+const LUNA_FALLBACK="file_0000000034c881f590cef7c8f1c3efda.png";
+let lunaSpriteReady=false;
+function setLunaPose(pose){
+  const wrap=$("lunaWrap"),img=$("lunaImage"),key=LUNA_SPRITES[pose]||"standing";
+  wrap.classList.remove("wave","listening","curious","celebrate","thinking","pointing","happy","running","rescue");
+  wrap.classList.add(pose||"standing");
+  if(!img)return;
+  const src="assets/luna/luna_"+key+".png";
+  if(img.dataset.pose===key)return;
+  img.dataset.pose=key;
+  img.onerror=()=>{img.onerror=null;img.dataset.pose="fallback";img.src=LUNA_FALLBACK;};
+  img.src=src;
+}
 function removeLunaBackdrop(){const img=$("lunaImage");if(!img||img.dataset.keyed==="1")return;const run=()=>{try{const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);const frame=ctx.getImageData(0,0,w,h),d=frame.data;let samples=[];for(let x=0;x<w;x+=Math.max(1,Math.floor(w/80))){for(const y of [0,h-1]){const k=(y*w+x)*4;samples.push([d[k],d[k+1],d[k+2]]);}}for(let y=0;y<h;y+=Math.max(1,Math.floor(h/80))){for(const x of [0,w-1]){const k=(y*w+x)*4;samples.push([d[k],d[k+1],d[k+2]]);}}const bg=samples.reduce((a,p)=>[a[0]+p[0],a[1]+p[1],a[2]+p[2]],[0,0,0]).map(v=>v/samples.length);const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;const push=i=>{if(i>=0&&i<w*h&&!seen[i]){seen[i]=1;queue[tail++]=i;}};for(let x=0;x<w;x++){push(x);push((h-1)*w+x);}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1);}while(head<tail){const i=queue[head++],k=i*4,dist=Math.hypot(d[k]-bg[0],d[k+1]-bg[1],d[k+2]-bg[2]);if(dist<72){d[k+3]=0;const x=i%w,y=(i/w)|0;if(x)push(i-1);if(x<w-1)push(i+1);if(y)push(i-w);if(y<h-1)push(i+w);}}ctx.putImageData(frame,0,0);img.dataset.keyed="1";img.src=canvas.toDataURL("image/png");}catch(e){console.warn("Luna background keying skipped",e);}};if(img.complete)run();else img.addEventListener("load",run,{once:true});}
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
 
 $("soundToggle").onclick=()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";if(!soundOn){if(voiceAudio)voiceAudio.pause();if("speechSynthesis"in window)speechSynthesis.cancel();$("lunaWrap").classList.remove("talking");$("voiceStatus").textContent="声音已关闭";}else{toast("Luna 的声音已打开");$("voiceStatus").textContent="🔊 Luna's voice";}};
 $("replayChapter").onclick=()=>{$("endingOverlay").classList.remove("show");stars=0;beatIndex=0;storyStarted=false;$("starCount").textContent="0";renderBeat();};
-renderBeat();removeLunaBackdrop();let idlePose=0;setInterval(()=>{if(!storyStarted)return;const wrap=$("lunaWrap");if(wrap.classList.contains("talking")||wrap.classList.contains("happy")||wrap.classList.contains("thinking")||wrap.classList.contains("pointing"))return;const poses=["wave","listening","curious"];wrap.classList.remove("wave","listening","curious");wrap.classList.add(poses[idlePose++%poses.length]);},4200);
+renderBeat();removeLunaBackdrop();
+let idlePose=0;
+setInterval(()=>{
+  if(!storyStarted)return;
+  const wrap=$("lunaWrap");
+  if(wrap.classList.contains("talking")||wrap.classList.contains("happy")||wrap.classList.contains("thinking")||wrap.classList.contains("pointing"))return;
+  const poses=["listening","curious","wave"];
+  setLunaPose(poses[idlePose++%poses.length]);
+},6500);
