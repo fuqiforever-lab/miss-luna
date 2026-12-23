@@ -61,3 +61,47 @@
 .action-card:nth-child(2){background:linear-gradient(155deg,#fff,#e3f7ed);box-shadow:0 8px 0 #cce8d8,0 16px 28px #3c806018}
 .action-card:nth-child(3){background:linear-gradient(155deg,#fff,#fff0d9);box-shadow:0 8px 0 #efdcbf,0 16px 28px #a77a3018}
 .action-card .action-emoji{font-size:48px;filter:drop-shadow(0 6px 6px #55405b30)}
+
+/* Luna is a supporting story character, not a floating centre-screen mascot */
+.luna-wrap{
+  left:3.5%!important;
+  right:auto!important;
+  bottom:2.5%!important;
+  width:clamp(112px,17vw,205px)!important;
+  height:52%!important;
+  transform:none!important;
+  justify-content:flex-end;
+  align-items:center;
+  z-index:12;
+}
+.luna-wrap img{
+  width:100%!important;
+  height:82%!important;
+  object-fit:contain;
+  object-position:center bottom;
+  animation:none;
+}
+.luna-speech{
+  top:-5%!important;
+  left:12%!important;
+  right:-42%!important;
+  max-width:245px;
+  transform:translateX(0);
+}
+.luna-name{font-size:9px;letter-spacing:.5px}
+.story-stage{isolation:isolate}
+@media(max-width:680px){
+  .luna-wrap{
+    left:1.5%!important;
+    bottom:1%!important;
+    width:clamp(88px,25vw,132px)!important;
+    height:38%!important;
+  }
+  .luna-wrap img{height:78%!important}
+  .luna-speech{
+    left:4%!important;
+    right:-85%!important;
+    top:-8%!important;
+    padding:7px 9px!important;
+  }
+}
