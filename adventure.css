@@ -1,0 +1,40 @@
+
+/* Playful adventure classroom refresh */
+body{background:radial-gradient(circle at 8% 12%,#fff0e8,transparent 25%),radial-gradient(circle at 92% 20%,#e8e2ff,transparent 28%),linear-gradient(135deg,#fffaf4,#f8f3ff 58%,#effbf6)}
+.app-shell{max-width:1080px;padding-top:22px}
+.topbar{margin-bottom:25px}.brand-moon{box-shadow:0 5px 12px #8872d844}
+.welcome{background:#ffffffa8;border:1px solid #f2eaf5;border-radius:22px;padding:20px 23px;margin-bottom:18px}
+.welcome h1 span{display:inline-block;background:linear-gradient(90deg,#f17e9d,#9879dc);background-clip:text;-webkit-background-clip:text;color:transparent}
+.sun-doodle{animation:adventureFloat 4s ease-in-out infinite}
+.classroom{gap:16px}
+.teacher-panel{min-height:385px;background:linear-gradient(150deg,#e9e3ff,#e6eaff 58%,#dff6f1);border:1px solid #e8def5;box-shadow:0 14px 35px #6b54851a}
+.teacher-panel:before{content:"";position:absolute;width:245px;height:245px;border-radius:50%;background:#ffffff55;left:-85px;bottom:15px;z-index:0}
+.teacher-panel:after{content:"🪐";position:absolute;right:9%;top:23%;font-size:38px;animation:adventureFloat 4s ease-in-out infinite;z-index:1}
+.teacher-art{z-index:2;animation:adventureFloat 3.4s ease-in-out infinite}
+.teacher-art.talking{animation:teacherTalk .55s ease-in-out infinite}
+.speech-bubble{top:20px;max-width:310px;padding:12px 15px;border:1px solid #f2e6f4;border-radius:18px;font-size:13px;box-shadow:0 8px 20px #6b5a871c}
+.teacher-caption{background:#ffffffb9;padding:7px 12px;border-radius:22px}
+.lesson-panel{border:1px solid #eee4f3;box-shadow:0 14px 35px #6b548510;padding:22px}
+.phrase-card{background:linear-gradient(135deg,#fff5ef,#fff0f5);border:1px solid #ffe4ed;box-shadow:inset 0 1px #fff}
+.phrase{font-size:clamp(34px,4vw,42px)}
+.listen-button,.primary-button,.secondary-button,.game-card,.clue-button{transition:transform .18s,box-shadow .18s}
+.listen-button:hover,.primary-button:hover,.secondary-button:hover,.clue-button:hover{transform:translateY(-3px);box-shadow:0 8px 18px #7962ca22}
+.play-section{border:1px solid #eee4f3;background:#ffffffed;box-shadow:0 14px 35px #6b548510}
+.game-card{min-height:125px;border:2px solid #fff;box-shadow:0 5px 12px #78638c0c}
+.game-card span{font-size:42px;transition:transform .2s}
+.game-card:hover span{transform:scale(1.16) rotate(-7deg)}
+.game-card.correct{border-color:#72cda0;box-shadow:0 0 0 4px #72cda022;animation:rewardPop .45s}
+.game-card.wrong{border-color:#ff9cad}
+.game-feedback{font-size:13px;min-height:22px}
+.star-reward{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:7px 12px;border-radius:22px;background:#fff8df;color:#9a7837;font-size:12px;font-weight:900}
+.adventure-progress{background:#fff;border:1px solid #f0e8f0;border-radius:18px;padding:11px 15px;margin:0 0 17px;box-shadow:0 7px 20px #5e467408}
+.adventure-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#857695;margin-bottom:7px}
+.progress-track{height:8px;background:#eee8f5;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ff9cb7,#a18be9,#76d7b0);border-radius:20px;transition:width .45s}
+.repeat-challenge{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;background:#effaf4;color:#458b70;padding:10px 12px;text-align:left;font:900 12px Nunito,sans-serif;cursor:pointer}
+.repeat-challenge small{display:block;margin:3px 0 0 25px;color:#83a995;font-size:10px}
+@keyframes adventureFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes teacherTalk{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.015)}}
+@keyframes rewardPop{50%{transform:scale(1.07)}}
+@media(max-width:700px){.app-shell{padding:15px 13px 22px}.welcome{padding:16px}.teacher-panel{min-height:320px}.teacher-art{height:250px}.lesson-panel,.play-section{padding:17px}.game-card{min-height:108px}.game-card span{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
