@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4ec" />
+  <title>Miss Luna — Little English Adventures</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Miss Luna home"><span class="brand-moon">☾</span><span>Miss Luna</span></a>
+      <div class="level-pill"><span class="sparkle">✦</span> Little learner · Level 1</div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">HELLO, LITTLE EXPLORER!</p>
+        <h1>Let's have a <span>fun</span> English day!</h1>
+        <p class="welcome-copy">Listen, play, and learn with your friend Miss Luna.</p>
+      </div>
+      <div class="sun-doodle" aria-hidden="true">☀️</div>
+    </section>
+
+    <section class="classroom">
+      <div class="teacher-panel">
+        <div class="scene-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i></div>
+        <div class="teacher" id="teacher" aria-label="Miss Luna, your friendly English teacher">
+          <div class="teacher-shadow"></div>
+          <div class="hair hair-back"></div>
+          <div class="body">
+            <div class="neck"></div>
+            <div class="dress"><span class="dress-star">✦</span></div>
+            <div class="arm arm-left"></div><div class="arm arm-right"></div>
+          </div>
+          <div class="hair hair-top"></div>
+          <div class="face">
+            <div class="fringe"></div>
+            <div class="eye eye-left"><b></b></div><div class="eye eye-right"><b></b></div>
+            <div class="cheek cheek-left"></div><div class="cheek cheek-right"></div>
+            <div class="smile"></div>
+          </div>
+          <div class="hair hair-side"></div>
+          <div class="hairclip">✿</div>
+        </div>
+        <div class="speech-bubble" id="speechBubble">Hi, sunshine! I'm Miss Luna. Are you ready?</div>
+        <div class="teacher-caption"><span class="online-dot"></span> Miss Luna is here!</div>
+      </div>
+
+      <div class="lesson-panel">
+        <div class="lesson-heading">
+          <div><p class="eyebrow">TODAY'S MINI LESSON</p><h2 id="lessonTitle">Hello, hello!</h2></div>
+          <span class="lesson-icon">👋</span>
+        </div>
+        <div class="phrase-card">
+          <p class="phrase-label">LET'S SAY IT</p>
+          <p class="phrase" id="phrase">Hello!</p>
+          <p class="translation" id="translation">你好！</p>
+          <button class="listen-button" id="listenButton"><span>🔊</span> Listen to Miss Luna</button>
+        </div>
+        <div class="lesson-controls">
+          <button class="secondary-button" id="slowerButton">🐢 Slowly</button>
+          <button class="primary-button" id="nextButton">Next phrase <span>→</span></button>
+        </div>
+        <p class="voice-note" id="voiceNote" aria-live="polite">Tap the speaker to hear the English.</p>
+      </div>
+    </section>
+
+    <section class="play-section">
+      <div class="section-heading"><div><p class="eyebrow">LET'S PLAY</p><h2>Find the happy thing!</h2></div><span class="tiny-star">✨</span></div>
+      <p class="game-instruction">Miss Luna says: <strong id="gamePrompt">Can you find the cat?</strong></p>
+      <div class="game-grid" id="gameGrid">
+        <button class="game-card" data-answer="dog"><span>🐶</span><b>Dog</b></button>
+        <button class="game-card" data-answer="cat"><span>🐱</span><b>Cat</b></button>
+        <button class="game-card" data-answer="star"><span>⭐</span><b>Star</b></button>
+      </div>
+      <p class="game-feedback" id="gameFeedback" aria-live="polite">Tap the picture you hear!</p>
+    </section>
+
+    <footer><span>Made with love for little learners</span><span>🌙 ⭐ 🌈</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
