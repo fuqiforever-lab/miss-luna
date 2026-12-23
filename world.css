@@ -152,12 +152,12 @@
 
 /* Storybook scene artwork — layered illustrated chapter backdrops */
 .story-stage{background-color:#789b82;background-size:cover;background-position:center;background-repeat:no-repeat}
-.story-stage.forest{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/forest.svg")}
-.story-stage.rain{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/rain.svg")}
-.story-stage.river{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/river.svg")}
-.story-stage.cave{background-image:linear-gradient(180deg,#17183b22,#17183b55),url("assets/scenes/cave.svg")}
-.story-stage.dragon{background-image:linear-gradient(180deg,#17183b22,#17183b55),url("assets/scenes/dragon.svg")}
-.story-stage.sunrise{background-image:linear-gradient(180deg,#fff1b322,#fff1b322),url("assets/scenes/sunrise.svg")}
+.story-stage.forest{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/forest.svg?v=2")}
+.story-stage.rain{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/rain.svg?v=2")}
+.story-stage.river{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/river.svg?v=2")}
+.story-stage.cave{background-image:linear-gradient(180deg,#17183b22,#17183b55),url("assets/scenes/cave.svg?v=2")}
+.story-stage.dragon{background-image:linear-gradient(180deg,#17183b22,#17183b55),url("assets/scenes/dragon.svg?v=2")}
+.story-stage.sunrise{background-image:linear-gradient(180deg,#fff1b322,#fff1b322),url("assets/scenes/sunrise.svg?v=2")}
 .story-stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#fff8e51a,transparent 45%,#294b3420);mix-blend-mode:screen}
 .story-stage .storybook-moment{background:linear-gradient(145deg,#fff8e9f2,#fff0d9ed);border:3px solid #fffdf5;box-shadow:0 8px 0 #bd9c6d55,0 16px 30px #28364b30}
 .story-stage .storybook-ribbon{background:linear-gradient(90deg,#8c69bd,#bd8dc8);color:#fff8df;border:1px solid #fff8}
@@ -232,3 +232,22 @@
  .storybook-moment{left:57%;width:40vw;min-height:120px}
  .scene-narration{max-width:48%}
 }
+
+
+/* Let the hand-drawn scene art lead; remove the old geometric mock scenery */
+.story-stage .sky-glow,.story-stage .moon-orb,.story-stage .mountains,
+.story-stage .tree-line,.story-stage .ground-glow{display:none!important}
+.story-stage .star-field{z-index:4;opacity:.72}
+.story-stage .fireflies{z-index:7}
+.story-stage .scene-label{background:#fff8e9ed;box-shadow:0 5px 16px #17263b30}
+.story-stage .storybook-moment{backdrop-filter:blur(2px);background:linear-gradient(145deg,#fffaf0f2,#ffedcbeF)}
+.story-stage .storybook-art{filter:drop-shadow(0 8px 7px #34253f55);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.story-stage .actor{animation:actorBob 3.6s ease-in-out infinite;transform-origin:center bottom}
+.story-stage .actor:nth-child(2){animation-delay:-1.1s}
+.story-stage .actor:nth-child(3){animation-delay:-2.2s}
+.story-stage .actor .actor-art{line-height:1.15;filter:drop-shadow(0 7px 5px #1e273c66) saturate(1.12)}
+.story-stage .actor .actor-label{display:none}
+.luna-wrap{isolation:isolate}
+.luna-wrap img{position:relative;z-index:1}
+.luna-speech{color:#59456e}
+@keyframes actorBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
