@@ -105,3 +105,12 @@
     padding:7px 9px!important;
   }
 }
+
+/* Sprite pose transitions */
+.luna-wrap img{transition:opacity .16s ease,filter .25s ease;will-change:transform,opacity}
+.luna-wrap.pose-loading img{opacity:.15}
+.luna-wrap img{image-rendering:auto}
+.luna-wrap.running img{animation:lunaRun .55s ease-in-out infinite alternate}
+.luna-wrap.rescue img{animation:lunaRescue .9s ease-in-out 2}
+@keyframes lunaRun{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(5px) rotate(3deg)}}
+@keyframes lunaRescue{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(5px) rotate(-7deg)}70%{transform:translateY(-3px) rotate(3deg)}}
