@@ -29,7 +29,7 @@ function playStoryConsequence(kind){
  stage.classList.remove("consequence-rescue","consequence-feed","consequence-star");void stage.offsetWidth;
  const effect=document.createElement("div");effect.className="story-consequence "+(kind==="rescue"?"rescue-release":kind==="feed"?"feed-delight":"star-reveal");
  if(kind==="rescue"){
-  effect.innerHTML='<svg class="vine-break" viewBox="0 0 520 360" aria-hidden="true"><path d="M25 285Q110 210 145 260T255 210T360 235T500 155M40 95Q130 155 180 95T330 125T490 55M95 350Q170 270 245 310T390 265T510 290" fill="none" stroke="#78b85e" stroke-width="15" stroke-linecap="round"/><path d="M25 285Q110 210 145 260T255 210T360 235T500 155M40 95Q130 155 180 95T330 125T490 55M95 350Q170 270 245 310T390 265T510 290" fill="none" stroke="#c7e98a" stroke-width="5" stroke-linecap="round"/></svg><div class="rescue-sparkles">✦　✧　✦　✧</div><div class="fox-escape">🦊</div><div class="rescue-message">Pip is FREE! ✨</div>';
+  effect.innerHTML='<svg class="vine-break" viewBox="0 0 520 360" aria-hidden="true"><path d="M25 285Q110 210 145 260T255 210T360 235T500 155M40 95Q130 155 180 95T330 125T490 55M95 350Q170 270 245 310T390 265T510 290" fill="none" stroke="#78b85e" stroke-width="15" stroke-linecap="round"/><path d="M25 285Q110 210 145 260T255 210T360 235T500 155M40 95Q130 155 180 95T330 125T490 55M95 350Q170 270 245 310T390 265T510 290" fill="none" stroke="#c7e98a" stroke-width="5" stroke-linecap="round"/></svg><div class="rescue-sparkles">✦　✧　✦　✧</div><div class="fox-escape">'+storyArt("🦊")+'</div><div class="rescue-message">Pip is FREE! ✨</div>';
   stage.classList.add("consequence-rescue");
  }else if(kind==="feed"){
   effect.innerHTML='<div class="consequence-burst">💖 ✨ 💖</div><div class="consequence-message">Yum yum! 🦊</div>';
