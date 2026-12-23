@@ -23,6 +23,24 @@ function paintStorybookMoment(s,success=false){
  panel.innerHTML='<span class="storybook-ribbon">'+(success?"魔法发生啦！":"故事画面")+'</span><span class="storybook-art">'+art+'</span><span class="storybook-caption">'+(success?(s.feedback||"太棒了！故事继续向前啦！"):(labels[s.kind]||s.place))+'</span><span class="storybook-glints">✦　✧　✦</span>';
  panel.classList.toggle("is-success",success);panel.classList.remove("moment-enter");void panel.offsetWidth;panel.classList.add("moment-enter");
 }
+
+function playStoryConsequence(kind){
+ const stage=$("storyStage");if(!stage)return;
+ stage.classList.remove("consequence-rescue","consequence-feed","consequence-star");void stage.offsetWidth;
+ const effect=document.createElement("div");effect.className="story-consequence "+(kind==="rescue"?"rescue-release":kind==="feed"?"feed-delight":"star-reveal");
+ if(kind==="rescue"){
+  effect.innerHTML='<svg class="vine-break" viewBox="0 0 520 360" aria-hidden="true"><path d="M25 285Q110 210 145 260T255 210T360 235T500 155M40 95Q130 155 180 95T330 125T490 55M95 350Q170 270 245 310T390 265T510 290" fill="none" stroke="#78b85e" stroke-width="15" stroke-linecap="round"/><path d="M25 285Q110 210 145 260T255 210T360 235T500 155M40 95Q130 155 180 95T330 125T490 55M95 350Q170 270 245 310T390 265T510 290" fill="none" stroke="#c7e98a" stroke-width="5" stroke-linecap="round"/></svg><div class="rescue-sparkles">✦　✧　✦　✧</div><div class="fox-escape">🦊</div><div class="rescue-message">Pip is FREE! ✨</div>';
+  stage.classList.add("consequence-rescue");
+ }else if(kind==="feed"){
+  effect.innerHTML='<div class="consequence-burst">💖 ✨ 💖</div><div class="consequence-message">Yum yum! 🦊</div>';
+  stage.classList.add("consequence-feed");
+ }else{
+  effect.innerHTML='<div class="consequence-burst">🌟 ✨ 🌟</div><div class="consequence-message">Magic! ✨</div>';
+  stage.classList.add("consequence-star");
+ }
+ stage.append(effect);
+ setTimeout(()=>{effect.classList.add("fade-out");stage.classList.remove("consequence-rescue","consequence-feed","consequence-star");setTimeout(()=>effect.remove(),900);},3600);
+}
 function storybookMagic(kind){
  const stage=$("storyStage");stage.classList.remove("magic-success","magic-rescue","magic-reveal","magic-finale");void stage.offsetWidth;
  stage.classList.add(kind==="rescue"?"magic-rescue":kind==="mystery"?"magic-reveal":kind==="final"?"magic-finale":"magic-success");
@@ -39,7 +57,7 @@ function renderBeat(){const s=story[beatIndex];setScene(s);setLunaPose(s.kind===
 function makeButton(label,sub){const b=document.createElement("button");b.className="main-action";b.innerHTML=label+' <span>'+sub+'</span>';return b;}
 function startAdventure(){storyStarted=true;$("interactionZone").innerHTML="<span class='auto-story'>Luna 正在讲述故事… ✨</span>";speakBeat(story[0]).then(()=>{if(storyStarted&&beatIndex===0)nextBeat();});}
 function nextBeat(){if(beatIndex<story.length-1){beatIndex++;renderBeat();removeLunaBackdrop();const s=story[beatIndex];if(s.kind!=="ending")speakBeat(s);}}
-async function choose(n){const s=story[beatIndex],buttons=[...$("interactionZone").querySelectorAll(".action-card")];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");});if(n!==s.correct){$("storyFeedback").textContent="没关系，我们再仔细看看。Luna 会陪着你。";setLuna("我们一起找找看！","Let's look together!","thinking");await speakPair("没关系，我们一起找找看。","Let's look together. Try again!");buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong","correct")});return;}stars++;$("starCount").textContent=stars;const answer=s.options[s.correct];$("storyFeedback").textContent="✨ "+answer[2]+" · "+answer[1];paintStorybookMoment(s,true);storybookMagic(s.kind);setLuna(s.successZh,s.successEn,"happy");$("sceneNarration").textContent=s.feedback;const light=$("storyLight");light.classList.remove("burst");void light.offsetWidth;light.classList.add("burst");$("interactionZone").innerHTML="<span class='auto-story'>太棒了！Luna 正在带你进入下一段故事… ✨</span>";await speakPair("答对啦！答案是"+answer[2]+"。","That is correct! The answer is "+answer[1]+".");await speakPair(s.successZh,s.successEn);if(beatIndex<story.length-1){await new Promise(r=>setTimeout(r,900));nextBeat();}}
+async function choose(n){const s=story[beatIndex],buttons=[...$("interactionZone").querySelectorAll(".action-card")];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");});if(n!==s.correct){$("storyFeedback").textContent="没关系，我们再仔细看看。Luna 会陪着你。";setLuna("我们一起找找看！","Let's look together!","thinking");await speakPair("没关系，我们一起找找看。","Let's look together. Try again!");buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong","correct")});return;}stars++;$("starCount").textContent=stars;const answer=s.options[s.correct];$("storyFeedback").textContent="✨ "+answer[2]+" · "+answer[1];paintStorybookMoment(s,true);storybookMagic(s.kind);playStoryConsequence(s.kind);setLuna(s.successZh,s.successEn,"happy");$("sceneNarration").textContent=s.feedback;const light=$("storyLight");light.classList.remove("burst");void light.offsetWidth;light.classList.add("burst");$("interactionZone").innerHTML="<span class='auto-story'>太棒了！Luna 正在带你进入下一段故事… ✨</span>";await speakPair("答对啦！答案是"+answer[2]+"。","That is correct! The answer is "+answer[1]+".");await speakPair(s.successZh,s.successEn);if(beatIndex<story.length-1){await new Promise(r=>setTimeout(r,900));nextBeat();}}
 function finish(){$("finalStars").textContent=stars;$("endingOverlay").classList.add("show");setLuna("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!","happy");speakPair("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!");}
 const LUNA_SPRITES={
   standing:"standing",wave:"greeting",listening:"thinking",curious:"looking_with_magnifier",
