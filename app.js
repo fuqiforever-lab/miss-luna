@@ -9,6 +9,17 @@ let slowMode = false;
 let gameRound = 0;
 const $ = (id) => document.getElementById(id);
 const teacher = $("teacher");
+let rewardStars = 0;
+const topbar = document.querySelector(".topbar");
+topbar.insertAdjacentHTML("beforeend", '<span class="star-reward">⭐ <b id="starCount">0</b> stars</span>');
+document.querySelector(".welcome").insertAdjacentHTML("afterend", '<section class="adventure-progress"><div><span>Today\'s adventure</span><strong id="progressText">0 of 5 stars</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></section>');
+document.querySelector(".lesson-controls").insertAdjacentHTML("afterend", '<button class="repeat-challenge" id="repeatChallenge" type="button">🎤 I said it! <small>Tap after you repeat the English words.</small></button>');
+function earnStar() {
+  rewardStars++;
+  $("starCount").textContent = rewardStars;
+  $("progressText").textContent = Math.min(rewardStars, 5) + " of 5 stars";
+  $("progressFill").style.width = Math.min(rewardStars, 5) * 20 + "%";
+}
 
 const VOICE_WORKER_URL = "https://miss-luna-voice.fuqiforever.workers.dev/"; let voiceAudio = null; let voiceRequestId = 0; const voiceCache = new Map(); async function speak(text, rate = 0.88) { const requestId = ++voiceRequestId; if (voiceAudio) { voiceAudio.pause(); voiceAudio = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); teacher.classList.add("talking"); $("voiceNote").textContent = "Miss Luna is speaking…"; try { let url = voiceCache.get(text); if (!url) { const response = await fetch(VOICE_WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) }); if (!response.ok) { let detail = ""; try { detail = (await response.json()).error || ""; } catch (e) {} throw new Error(detail || ("Voice service returned " + response.status)); } const blob = await response.blob(); if (!blob.size) throw new Error("Empty audio"); url = URL.createObjectURL(blob); voiceCache.set(text, url); } if (requestId !== voiceRequestId) return; const audio = new Audio(url); voiceAudio = audio; audio.playbackRate = Math.max(0.5, Math.min(1.25, rate / 0.88)); document.body.dataset.voiceSource = "elevenlabs"; audio.onended = () => { if (requestId === voiceRequestId) { teacher.classList.remove("talking"); $("voiceNote").textContent = "Lovely listening! Your turn to say it."; } }; audio.onerror = () => { if (requestId === voiceRequestId) { document.body.dataset.voiceSource = "fallback"; speakWithBrowser(text, rate); $("voiceNote").textContent = "Using browser voice (voice service unavailable)."; } }; await audio.play(); } catch (error) { if (requestId !== voiceRequestId) return; document.body.dataset.voiceSource = "fallback"; console.warn("ElevenLabs voice unavailable, using browser voice.", error); speakWithBrowser(text, rate); $("voiceNote").textContent = "Using browser voice (" + error.message + ")."; } } function speakWithBrowser(text, rate = 0.88) {
   if (!("speechSynthesis" in window)) {
@@ -52,6 +63,12 @@ $("slowerButton").addEventListener("click", () => {
   slowMode = !slowMode;
   $("slowerButton").textContent = slowMode ? "🐢 Slow mode: ON" : "🐢 Slowly";
   $("voiceNote").textContent = slowMode ? "Great! I'll speak more slowly." : "Normal speaking speed is back.";
+});
+$("repeatChallenge").addEventListener("click", () => {
+  earnStar();
+  $("speechBubble").textContent = "Wonderful speaking! I'm so proud of you!";
+  $("voiceNote").textContent = "Super speaking! You earned a star! ⭐";
+  speak("Wonderful! Great speaking!");
 });
 $("nextButton").addEventListener("click", () => {
   lessonIndex = (lessonIndex + 1) % lessons.length;
