@@ -1,86 +1,92 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff4ec">
-  <meta name="description" content="Playful little English adventures with Miss Luna.">
-  <title>Miss Luna — Little English Adventures</title>
+  <meta name="theme-color" content="#fff5ed">
+  <meta name="description" content="Play, explore and learn English with Miss Luna.">
+  <title>Miss Luna — Let's Explore!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <link rel="stylesheet" href="adventure.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="adventure.css?v=3">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Miss Luna home"><span class="brand-moon">☾</span><span>Miss Luna</span></a>
-      <div class="level-pill"><span class="sparkle">✦</span> Little explorer · Level 1</div>
-    </header>
+<main class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Miss Luna home"><span class="brand-moon">☾</span><span>Miss Luna</span></a>
+    <div class="topbar-right"><span class="level-pill">🚀 太空探险家 · Level 1</span><span class="star-reward">⭐ <b id="starCount">0</b></span></div>
+  </header>
 
-    <section class="welcome">
-      <div>
-        <p class="eyebrow">YOUR LITTLE ENGLISH ADVENTURE</p>
-        <h1>Ready, explorer? <span>Let's play!</span></h1>
-        <p class="welcome-copy">Listen, discover, and collect stars with Miss Luna.</p>
-      </div>
-      <div class="sun-doodle" aria-hidden="true">☁️ 🌈 ✨</div>
-    </section>
+  <section class="welcome">
+    <div><p class="eyebrow">WELCOME, LITTLE EXPLORER</p><h1>今天我们去哪里冒险？<span>Let's explore!</span></h1><p class="welcome-copy">边玩边学英语 · Play, discover & have fun!</p></div>
+    <div class="welcome-art" aria-hidden="true">🌈 ✨ 🪐</div>
+  </section>
 
-    <section class="classroom">
-      <div class="teacher-panel">
-        <div class="scene-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i></div>
-        <span class="scene-label">🚀 LUNA'S STARSHIP</span>
-        <span class="planet planet-one" aria-hidden="true">🪐</span>
-        <span class="planet planet-two" aria-hidden="true">⭐</span>
-        <img class="teacher-art" id="teacher" src="file_0000000034c881f590cef7c8f1c3efda.png" alt="Miss Luna, a friendly purple-haired English teacher">
-        <div class="speech-bubble" id="speechBubble" aria-live="polite">Hi, sunshine! I'm Miss Luna. Are you ready?</div>
-        <div class="teacher-caption"><span class="online-dot"></span> Miss Luna is cheering for you!</div>
-      </div>
+  <section class="adventure-progress" aria-label="冒险进度">
+    <div><span>🌟 今日冒险进度</span><strong id="progressText">0 / 5 stars</strong></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </section>
 
-      <div class="lesson-panel">
-        <div class="panel-topline"><span class="mission-tag">🌟 MISSION 01</span><span class="lesson-step">LISTEN & LEARN</span></div>
-        <div class="lesson-heading">
-          <div><p class="eyebrow">TODAY'S MINI LESSON</p><h2 id="lessonTitle">Hello, hello!</h2></div>
-          <span class="lesson-icon">👋</span>
-        </div>
-        <div class="phrase-card">
-          <p class="phrase-label">LISTEN TO YOUR NEW WORDS</p>
-          <p class="phrase" id="phrase">Hello!</p>
-          <p class="translation" id="translation">你好！</p>
-          <button class="listen-button" id="listenButton" type="button"><span>🔊</span> Listen to Miss Luna</button>
-        </div>
-        <div class="lesson-controls">
-          <button class="secondary-button" id="slowerButton" type="button">🐢 Slow it down</button>
-          <button class="primary-button" id="nextButton" type="button">Next lesson <span>→</span></button>
-        </div>
-        <p class="voice-note" id="voiceNote" aria-live="polite">First listen, then say it out loud!</p>
-      </div>
-    </section>
+  <section class="mission-layout">
+    <div class="teacher-panel">
+      <div class="scene-label">🚀 LUNA'S STARSHIP · 月球飞船</div>
+      <span class="floating-planet planet-a" aria-hidden="true">🪐</span><span class="floating-planet planet-b" aria-hidden="true">✨</span>
+      <img class="teacher-art" id="teacher" src="file_0000000034c881f590cef7c8f1c3efda.png" alt="Miss Luna">
+      <div class="speech-bubble" id="speechBubble" aria-live="polite">Hi, little explorer!<br><span>你好呀，小小探险家！</span></div>
+      <div class="teacher-caption"><span class="online-dot"></span> Miss Luna 陪你一起玩！</div>
+    </div>
 
-    <section class="play-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">MINI GAME · FIND IT!</p><h2>Help Luna find the treasure</h2></div>
-        <span class="tiny-star">🏆</span>
+    <div class="lesson-panel">
+      <div class="panel-topline"><span class="mission-tag">🎯 小小英语任务</span><span class="lesson-step" id="lessonCount">MISSION 1 / 4</span></div>
+      <p class="eyebrow">听一听 · SAY IT WITH ME</p>
+      <h2 id="lessonTitle">Say hello!</h2>
+      <div class="word-stage">
+        <div class="word-emoji" id="wordEmoji">👋</div>
+        <div class="word-english" id="phrase">Hello!</div>
+        <div class="word-chinese" id="translation">你好！</div>
+        <p class="word-tip" id="wordTip">跟 Luna 一起挥挥手吧！</p>
       </div>
-      <div class="game-instruction-row">
-        <p class="game-instruction">YOUR MISSION: <strong id="gamePrompt">Can you find the cat?</strong></p>
-        <button class="clue-button" id="gameListenButton" type="button">🔊 Hear it</button>
+      <div class="lesson-controls">
+        <button class="listen-button" id="listenButton" type="button">🔊 听 Luna 说</button>
+        <button class="secondary-button" id="slowerButton" type="button">🐢 慢一点</button>
       </div>
-      <div class="game-grid" id="gameGrid">
-        <button class="game-card" data-answer="dog" type="button"><span>🐶</span><b>Dog</b><small>woof!</small></button>
-        <button class="game-card" data-answer="cat" type="button"><span>🐱</span><b>Cat</b><small>meow!</small></button>
-        <button class="game-card" data-answer="star" type="button"><span>⭐</span><b>Star</b><small>twinkle!</small></button>
+      <div class="lesson-bottom">
+        <button class="repeat-challenge" id="repeatChallenge" type="button">🎤 我会说了！ <span>说完英文后点我，收集星星</span></button>
+        <button class="primary-button" id="nextButton" type="button">下一个任务 →</button>
       </div>
-      <p class="game-feedback" id="gameFeedback" aria-live="polite">Listen to the clue, then tap the right picture!</p>
-    </section>
+      <p class="voice-note" id="voiceNote" aria-live="polite">先听一听，再试着说出来！Listen first, then try!</p>
+    </div>
+  </section>
 
-    <section class="footer-card">
-      <span>🎒</span><div><b>Every little try is a big adventure!</b><p>You're doing wonderfully, little explorer.</p></div><span class="rainbow">🌈</span>
-    </section>
-    <footer><span>Made with love for little learners</span><span>🌙 ⭐ 🚀</span></footer>
-  </main>
-  <script src="app.js?v=2"></script>
+  <section class="explore-section">
+    <div class="section-heading"><div><p class="eyebrow">TAP TO EXPLORE · 点一点来探险</p><h2>飞船窗外有什么？</h2><p>点选一个朋友，听听它的英文名字！</p></div><span class="section-mascot">🔭</span></div>
+    <div class="explore-grid">
+      <button class="explore-card moon-card" data-word="moon" type="button"><span class="explore-emoji">🌙</span><b>Moon</b><small>月亮</small><em>Tap me!</em></button>
+      <button class="explore-card rocket-card" data-word="rocket" type="button"><span class="explore-emoji">🚀</span><b>Rocket</b><small>火箭</small><em>Zoom!</em></button>
+      <button class="explore-card earth-card" data-word="earth" type="button"><span class="explore-emoji">🌍</span><b>Earth</b><small>地球</small><em>Hello, Earth!</em></button>
+      <button class="explore-card dino-card" data-word="dinosaur" type="button"><span class="explore-emoji">🦕</span><b>Dinosaur</b><small>恐龙</small><em>Roar!</em></button>
+    </div>
+    <div class="explore-feedback" id="exploreFeedback" aria-live="polite">💡 小提示：Moon 是“月亮”，点一下试试看！</div>
+  </section>
+
+  <section class="game-section">
+    <div class="section-heading"><div><p class="eyebrow">MINI GAME · 听声音找一找</p><h2>帮 Luna 找到正确的朋友！</h2><p>先听英文提示，再点正确的图片。</p></div><span class="section-mascot">🧩</span></div>
+    <div class="game-mission">
+      <div><span class="game-label">YOUR MISSION / 你的任务</span><strong id="gamePrompt">Can you find the cat?</strong><small id="gameTranslation">你能找到小猫吗？</small></div>
+      <button class="clue-button" id="gameListenButton" type="button">🔊 再听一次</button>
+    </div>
+    <div class="game-grid" id="gameGrid">
+      <button class="game-card" data-answer="cat" type="button"><span>🐱</span><b>Cat</b><small>小猫</small></button>
+      <button class="game-card" data-answer="dog" type="button"><span>🐶</span><b>Dog</b><small>小狗</small></button>
+      <button class="game-card" data-answer="star" type="button"><span>⭐</span><b>Star</b><small>星星</small></button>
+    </div>
+    <div class="game-feedback" id="gameFeedback" aria-live="polite">选一个你觉得正确的图片吧！</div>
+  </section>
+
+  <footer><span>💜 Made with love for little learners</span><span>今天每一次尝试都很棒！ 🌙</span></footer>
+</main>
+<script src="app.js?v=3"></script>
 </body>
 </html>
