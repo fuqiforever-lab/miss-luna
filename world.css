@@ -172,3 +172,63 @@
 .action-card.correct{animation:storybookCorrect .7s ease}
 @keyframes storybookCorrect{0%{transform:scale(1)}45%{transform:scale(1.13) rotate(3deg);filter:drop-shadow(0 0 16px #ffe16b)}100%{transform:scale(1)}}
 @media(max-width:650px){.story-stage{background-position:center}.action-card{min-width:88px;min-height:74px}}
+
+
+/* 2026-12-23: character-safe layout and illustrated storybook stage */
+.story-stage{background-size:cover!important;background-position:center!important;min-height:clamp(390px,46vw,540px)}
+.story-stage:after{z-index:2;pointer-events:none}
+.story-stage .scene-label{z-index:20}
+.story-stage .story-actors{z-index:8}
+.story-stage .storybook-moment{z-index:11;left:58%;top:24%;width:clamp(170px,24vw,270px);transform:translateX(-20%);background:linear-gradient(145deg,#fff9e8f5,#ffedc9ed);border:3px solid #fff9e8;box-shadow:0 7px 0 #9c714a55,0 16px 30px #1f2c3c44,inset 0 0 0 2px #e9c88d}
+.luna-wrap{
+  left:2.8%!important;right:auto!important;bottom:12px!important;
+  width:clamp(125px,17vw,195px)!important;height:69%!important;
+  transform:none!important;display:flex;align-items:center;justify-content:flex-end;
+  z-index:18!important;overflow:visible!important;
+}
+.luna-wrap img{
+  display:block;width:100%!important;height:88%!important;max-height:100%;
+  object-fit:contain!important;object-position:center bottom!important;
+  filter:drop-shadow(0 11px 12px #1b203955);
+}
+.luna-speech{
+  top:20%!important;left:calc(100% + 10px)!important;right:auto!important;
+  width:clamp(175px,23vw,245px)!important;max-width:245px!important;
+  padding:10px 12px!important;z-index:24!important;
+  border:2px solid #f4d7a7!important;border-radius:20px 20px 20px 7px!important;
+  background:#fff9eaf5!important;box-shadow:0 5px 0 #a9815a55,0 10px 20px #27334a25!important;
+  text-align:left!important;pointer-events:none;
+}
+.luna-speech:after{left:0!important;bottom:18px!important;transform:translateX(-55%) rotate(135deg)!important}
+.luna-speech span{font-size:clamp(11px,1.1vw,14px)!important;line-height:1.35}
+.luna-speech small{font-size:10px!important;line-height:1.4}
+.luna-name{position:absolute!important;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:25}
+.scene-narration{z-index:21;left:auto;right:2%;bottom:12px;transform:none;max-width:32%;font-size:11px;padding:8px 12px}
+.story-stage .storybook-moment{pointer-events:none}
+.story-stage .actor{z-index:9;filter:drop-shadow(0 8px 7px #172a3d66)}
+.story-stage .actor .actor-art{font-size:clamp(52px,7vw,86px);filter:drop-shadow(0 5px 5px #1d273b66)}
+.story-stage .actor .actor-label{font-size:10px;padding:4px 10px;border:1px solid #fff8;background:#385d4de8}
+.story-console{position:relative;z-index:2}
+.dialogue{align-items:center}
+.speaker-avatar{width:48px;height:48px;border-radius:17px;border:2px solid #fff;background:radial-gradient(circle at 30% 25%,#fff,#eadbff 72%);box-shadow:0 4px 0 #d9c8eb;font-size:26px}
+.action-card{min-width:128px;min-height:108px;border-radius:24px 20px 26px 18px;border:3px solid #fff9ed;background:linear-gradient(155deg,#fffdf3,#e9e1ff);box-shadow:0 6px 0 #c6b3d8,0 12px 22px #42324c20}
+.action-card .action-emoji{font-size:46px;line-height:1.2;filter:drop-shadow(0 5px 4px #57445b35)}
+.action-card b{font-size:12px}.action-card small{font-size:10px}
+.action-card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 10px 0 #c6b3d8,0 16px 24px #42324c25}
+@media(max-width:680px){
+ .story-stage{min-height:390px}
+ .luna-wrap{left:2%!important;bottom:8px!important;width:clamp(94px,24vw,130px)!important;height:44%!important}
+ .luna-wrap img{height:86%!important}
+ .luna-speech{left:calc(100% + 7px)!important;top:7%!important;width:min(56vw,210px)!important;padding:7px 9px!important}
+ .luna-speech span{font-size:10px!important}.luna-speech small{font-size:9px!important}
+ .storybook-moment{left:58%;top:27%;width:clamp(138px,42vw,190px);min-height:135px;padding:10px}
+ .storybook-art{font-size:54px}
+ .scene-narration{right:2%;bottom:8px;max-width:42%;font-size:9px}
+ .story-stage .actor .actor-art{font-size:48px}
+}
+@media(max-width:390px){
+ .luna-wrap{width:88px!important;height:39%!important}
+ .luna-speech{width:58vw!important;left:calc(100% + 4px)!important}
+ .storybook-moment{left:57%;width:40vw;min-height:120px}
+ .scene-narration{max-width:48%}
+}
