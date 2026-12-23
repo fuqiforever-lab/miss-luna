@@ -352,3 +352,34 @@
 @media(max-width:680px){.vine-break{left:32%;top:30%;width:58%;height:46%}.fox-escape{left:48%;top:52%;font-size:90px}.rescue-message,.consequence-message{top:12%;padding:9px 16px;font-size:17px}}
 
 .fox-escape svg{display:block;width:1em;height:1em;filter:drop-shadow(0 10px 8px #392b3866)}
+
+
+/* Real illustrated forest background uploaded by the owner */
+.story-stage.forest,
+.story-stage.forest.beat-0,.story-stage.forest.beat-1,
+.story-stage.forest.beat-2,.story-stage.forest.beat-3,
+.story-stage.forest.beat-4,.story-stage.forest.beat-5,
+.story-stage.forest.beat-6,.story-stage.forest.beat-7,
+.story-stage.forest.beat-8{
+ background-image:linear-gradient(180deg,#20193610 0%,#20193608 55%,#20193622 100%),url("assets/scenes/miss-luna-forest-background(1).webp")!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+}
+.story-stage.forest .sky-glow,.story-stage.forest .moon-orb,
+.story-stage.forest .mountains,.story-stage.forest .tree-line,
+.story-stage.forest .ground-glow,.story-stage.forest .tree-front{
+ display:none!important;
+}
+.story-stage.forest:after{
+ background:linear-gradient(180deg,#21142b08 0%,transparent 55%,#21142b18 100%)!important;
+}
+@media(max-width:680px){
+ .story-stage.forest,.story-stage.forest.beat-0,.story-stage.forest.beat-1,
+ .story-stage.forest.beat-2,.story-stage.forest.beat-3,
+ .story-stage.forest.beat-4,.story-stage.forest.beat-5,
+ .story-stage.forest.beat-6,.story-stage.forest.beat-7,
+ .story-stage.forest.beat-8{
+  background-position:center center!important;
+ }
+}
