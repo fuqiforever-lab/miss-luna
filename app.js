@@ -47,6 +47,7 @@ function renderLesson() {
   $("speechBubble").textContent = lesson.reply;
 }
 $("listenButton").addEventListener("click", () => speak(lessons[lessonIndex].phrase, slowMode ? 0.65 : 0.88));
+$("gameListenButton").addEventListener("click", () => speak(rounds[gameRound % rounds.length].prompt, slowMode ? 0.65 : 0.88));
 $("slowerButton").addEventListener("click", () => {
   slowMode = !slowMode;
   $("slowerButton").textContent = slowMode ? "🐢 Slow mode: ON" : "🐢 Slowly";
