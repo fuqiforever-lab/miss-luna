@@ -1,63 +1,86 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fff4ec" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4ec">
+  <meta name="description" content="Playful little English adventures with Miss Luna.">
   <title>Miss Luna — Little English Adventures</title>
-  <link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="adventure.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="adventure.css?v=2">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Miss Luna home"><span class="brand-moon">☾</span><span>Miss Luna</span></a>
-      <div class="level-pill"><span class="sparkle">✦</span> Little learner · Level 1</div>
+      <div class="level-pill"><span class="sparkle">✦</span> Little explorer · Level 1</div>
     </header>
+
     <section class="welcome">
       <div>
-        <p class="eyebrow">HELLO, LITTLE EXPLORER!</p>
-        <h1>Let's have a <span>fun</span> English day!</h1>
-        <p class="welcome-copy">Listen, play, and learn with your friend Miss Luna.</p>
+        <p class="eyebrow">YOUR LITTLE ENGLISH ADVENTURE</p>
+        <h1>Ready, explorer? <span>Let's play!</span></h1>
+        <p class="welcome-copy">Listen, discover, and collect stars with Miss Luna.</p>
       </div>
-      <div class="sun-doodle" aria-hidden="true">☀️</div>
+      <div class="sun-doodle" aria-hidden="true">☁️ 🌈 ✨</div>
     </section>
+
     <section class="classroom">
       <div class="teacher-panel">
         <div class="scene-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i></div>
-        <img class="teacher-art" id="teacher" src="file_0000000034c881f590cef7c8f1c3efda.png" alt="Miss Luna, a friendly purple-haired 3D cartoon English teacher" />
-        <div class="speech-bubble" id="speechBubble">Hi, sunshine! I'm Miss Luna. Are you ready?</div>
-        <div class="teacher-caption"><span class="online-dot"></span> Miss Luna is here!</div>
+        <span class="scene-label">🚀 LUNA'S STARSHIP</span>
+        <span class="planet planet-one" aria-hidden="true">🪐</span>
+        <span class="planet planet-two" aria-hidden="true">⭐</span>
+        <img class="teacher-art" id="teacher" src="file_0000000034c881f590cef7c8f1c3efda.png" alt="Miss Luna, a friendly purple-haired English teacher">
+        <div class="speech-bubble" id="speechBubble" aria-live="polite">Hi, sunshine! I'm Miss Luna. Are you ready?</div>
+        <div class="teacher-caption"><span class="online-dot"></span> Miss Luna is cheering for you!</div>
       </div>
+
       <div class="lesson-panel">
+        <div class="panel-topline"><span class="mission-tag">🌟 MISSION 01</span><span class="lesson-step">LISTEN & LEARN</span></div>
         <div class="lesson-heading">
           <div><p class="eyebrow">TODAY'S MINI LESSON</p><h2 id="lessonTitle">Hello, hello!</h2></div>
           <span class="lesson-icon">👋</span>
         </div>
         <div class="phrase-card">
-          <p class="phrase-label">LET'S SAY IT</p>
+          <p class="phrase-label">LISTEN TO YOUR NEW WORDS</p>
           <p class="phrase" id="phrase">Hello!</p>
           <p class="translation" id="translation">你好！</p>
           <button class="listen-button" id="listenButton" type="button"><span>🔊</span> Listen to Miss Luna</button>
         </div>
         <div class="lesson-controls">
-          <button class="secondary-button" id="slowerButton" type="button">🐢 Slowly</button>
-          <button class="primary-button" id="nextButton" type="button">Next phrase <span>→</span></button>
+          <button class="secondary-button" id="slowerButton" type="button">🐢 Slow it down</button>
+          <button class="primary-button" id="nextButton" type="button">Next lesson <span>→</span></button>
         </div>
-        <p class="voice-note" id="voiceNote" aria-live="polite">Tap the speaker to hear the English.</p>
+        <p class="voice-note" id="voiceNote" aria-live="polite">First listen, then say it out loud!</p>
       </div>
     </section>
+
     <section class="play-section">
-      <div class="section-heading"><div><p class="eyebrow">LET'S PLAY</p><h2>Find the happy thing!</h2></div><span class="tiny-star">✨</span></div>
-      <div class="game-instruction-row"><p class="game-instruction">Miss Luna says: <strong id="gamePrompt">Can you find the cat?</strong></p><button class="clue-button" id="gameListenButton" type="button" aria-label="Hear the clue again">🔊 Hear it</button></div>
-      <div class="game-grid" id="gameGrid">
-        <button class="game-card" data-answer="dog"><span>🐶</span><b>Dog</b></button>
-        <button class="game-card" data-answer="cat"><span>🐱</span><b>Cat</b></button>
-        <button class="game-card" data-answer="star"><span>⭐</span><b>Star</b></button>
+      <div class="section-heading">
+        <div><p class="eyebrow">MINI GAME · FIND IT!</p><h2>Help Luna find the treasure</h2></div>
+        <span class="tiny-star">🏆</span>
       </div>
-      <p class="game-feedback" id="gameFeedback" aria-live="polite">Tap the picture you hear!</p>
+      <div class="game-instruction-row">
+        <p class="game-instruction">YOUR MISSION: <strong id="gamePrompt">Can you find the cat?</strong></p>
+        <button class="clue-button" id="gameListenButton" type="button">🔊 Hear it</button>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <button class="game-card" data-answer="dog" type="button"><span>🐶</span><b>Dog</b><small>woof!</small></button>
+        <button class="game-card" data-answer="cat" type="button"><span>🐱</span><b>Cat</b><small>meow!</small></button>
+        <button class="game-card" data-answer="star" type="button"><span>⭐</span><b>Star</b><small>twinkle!</small></button>
+      </div>
+      <p class="game-feedback" id="gameFeedback" aria-live="polite">Listen to the clue, then tap the right picture!</p>
     </section>
-    <footer><span>Made with love for little learners</span><span>🌙 ⭐ 🌈</span></footer>
+
+    <section class="footer-card">
+      <span>🎒</span><div><b>Every little try is a big adventure!</b><p>You're doing wonderfully, little explorer.</p></div><span class="rainbow">🌈</span>
+    </section>
+    <footer><span>Made with love for little learners</span><span>🌙 ⭐ 🚀</span></footer>
   </main>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
