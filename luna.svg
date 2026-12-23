@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560">
+<defs>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#bd78f2"/><stop offset=".55" stop-color="#7541b5"/><stop offset="1" stop-color="#44266f"/></linearGradient>
+ <linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#ffe0ce"/><stop offset="1" stop-color="#efa995"/></linearGradient>
+ <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#ffb2d1"/><stop offset="1" stop-color="#ec6eae"/></linearGradient>
+</defs>
+<ellipse cx="211" cy="531" rx="118" ry="16" fill="#8c6bb5" opacity=".16"/>
+<!-- hair silhouette -->
+<path d="M91 235C52 111 113 27 212 24c105-4 161 83 139 194l24 146c-2 49-45 87-89 61l-145 4c-57 17-89-30-69-81z" fill="url(#hair)"/>
+<!-- body and dress -->
+<path d="M169 315h85l35 48 55 149H91l58-149z" fill="url(#dress)" stroke="#e96eac" stroke-width="4"/>
+<path d="M165 318q46 26 92 0l-9 33h-75z" fill="#fff5f8"/>
+<path d="M116 360q-38-9-48-55l-9-48q-3-21 14-25 17-4 22 17l19 59 37 29z" fill="url(#skin)"/>
+<path d="M292 355q35 5 51 41l25 49q10 19-6 29-16 10-29-8l-35-47-33-20z" fill="url(#skin)"/>
+<!-- neck -->
+<rect x="181" y="281" width="61" height="69" rx="25" fill="url(#skin)"/>
+<!-- face -->
+<path d="M112 145q8-94 99-98 99 0 106 99l-9 101q-11 83-94 94-84-11-94-94z" fill="url(#skin)"/>
+<!-- ears -->
+<ellipse cx="110" cy="222" rx="22" ry="34" fill="#f4b9a8"/><ellipse cx="310" cy="222" rx="22" ry="34" fill="#f4b9a8"/>
+<!-- hair cap and fringe -->
+<path d="M99 189Q77 69 183 39q99-29 143 67 14 32 4 82-30-37-54-73-35 47-94 58-42 8-83 16z" fill="url(#hair)"/>
+<path d="M111 154q45-89 125-85 48 2 77 42-49-12-76 22-43 48-126 42z" fill="#9b5ed2"/>
+<path d="M105 160q-20 73 2 145-37-24-36-91 0-39 34-54M312 146q29 70 1 153 46-31 39-99-4-40-40-54" fill="#653b9d"/>
+<!-- eyes -->
+<ellipse cx="168" cy="220" rx="25" ry="33" fill="#fff"/><ellipse cx="254" cy="220" rx="25" ry="33" fill="#fff"/>
+<ellipse cx="171" cy="225" rx="16" ry="24" fill="#6841a0"/><ellipse cx="251" cy="225" rx="16" ry="24" fill="#6841a0"/>
+<ellipse cx="176" cy="216" rx="7" ry="10" fill="#fff"/><ellipse cx="256" cy="216" rx="7" ry="10" fill="#fff"/>
+<path d="M143 185q24-17 48 0M229 185q24-17 48 0" fill="none" stroke="#593d58" stroke-width="7" stroke-linecap="round"/>
+<!-- cheeks and smile -->
+<ellipse cx="135" cy="263" rx="21" ry="10" fill="#f28f9d" opacity=".5"/><ellipse cx="282" cy="263" rx="21" ry="10" fill="#f28f9d" opacity=".5"/>
+<path d="M185 267q25 27 51 0" fill="none" stroke="#b94e6c" stroke-width="8" stroke-linecap="round"/>
+<!-- collar and bow -->
+<path d="M170 326l31 28 26-28" fill="#fff" stroke="#f3dce9" stroke-width="4"/>
+<path d="M190 385l-35-20 4 46 31-11 31 11 4-46z" fill="#8752ce"/><circle cx="194" cy="389" r="10" fill="#ffd46c"/>
+<!-- flowers -->
+<g fill="#ff8fc0" stroke="#fff0f7" stroke-width="3"><circle cx="279" cy="86" r="18"/><circle cx="299" cy="101" r="18"/><circle cx="279" cy="120" r="18"/><circle cx="258" cy="101" r="18"/></g><circle cx="279" cy="102" r="10" fill="#ffd76b"/>
+<g fill="#fff0f7"><circle cx="129" cy="470" r="8"/><circle cx="145" cy="470" r="8"/><circle cx="137" cy="457" r="8"/><circle cx="137" cy="481" r="8"/><circle cx="277" cy="468" r="8"/><circle cx="293" cy="468" r="8"/><circle cx="285" cy="455" r="8"/><circle cx="285" cy="480" r="8"/></g>
+<!-- waving hand fingers -->
+<path d="M67 266q-18-11-26-34l-11-35q-4-13 8-17 12-4 17 10l12 28-5-53q-1-15 12-16 13 0 14 15l4 54 6-42q2-14 15-11 12 3 9 17l-7 52q-4 30-28 43z" fill="url(#skin)" stroke="#e7a895" stroke-width="3"/>
+</svg>
