@@ -149,3 +149,26 @@
 @keyframes rescueWave{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px) scale(1.02)}}
 @media(max-width:700px){.luna-wrap{left:2%;bottom:15px;width:29%;height:62%}.storybook-moment{left:53%;top:23%;width:clamp(145px,43vw,205px);min-height:150px;padding:12px}.storybook-art{font-size:58px}.storybook-caption{font-size:9px}.action-card{min-width:92px;min-height:83px}.action-card .action-emoji{font-size:35px}}
 @media(prefers-reduced-motion:reduce){.storybook-moment,.storybook-art,.story-stage,.action-card{animation:none!important;transition:none!important}}
+
+/* Storybook scene artwork — layered illustrated chapter backdrops */
+.story-stage{background-color:#789b82;background-size:cover;background-position:center;background-repeat:no-repeat}
+.story-stage.forest{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/forest.svg")}
+.story-stage.rain{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/rain.svg")}
+.story-stage.river{background-image:linear-gradient(180deg,#243b4b12,#183d2b24),url("assets/scenes/river.svg")}
+.story-stage.cave{background-image:linear-gradient(180deg,#17183b22,#17183b55),url("assets/scenes/cave.svg")}
+.story-stage.dragon{background-image:linear-gradient(180deg,#17183b22,#17183b55),url("assets/scenes/dragon.svg")}
+.story-stage.sunrise{background-image:linear-gradient(180deg,#fff1b322,#fff1b322),url("assets/scenes/sunrise.svg")}
+.story-stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#fff8e51a,transparent 45%,#294b3420);mix-blend-mode:screen}
+.story-stage .storybook-moment{background:linear-gradient(145deg,#fff8e9f2,#fff0d9ed);border:3px solid #fffdf5;box-shadow:0 8px 0 #bd9c6d55,0 16px 30px #28364b30}
+.story-stage .storybook-ribbon{background:linear-gradient(90deg,#8c69bd,#bd8dc8);color:#fff8df;border:1px solid #fff8}
+.story-stage .storybook-caption{color:#655078}
+.interaction-zone{background:linear-gradient(135deg,#fff9e9,#f7edff);border:2px solid #fff;box-shadow:inset 0 2px 8px #8e6e9a12}
+.main-action{border:2px solid #fff4d9;border-radius:20px;background:linear-gradient(180deg,#b48be0,#815dbb);box-shadow:0 5px 0 #60458e,0 8px 16px #674a9c24}
+.action-card{border:3px solid #fff;border-radius:22px;background:linear-gradient(150deg,#fff8e8,#eee5ff);box-shadow:0 6px 0 #c9b9df,0 9px 18px #57406c1a}
+.action-card:nth-child(2){background:linear-gradient(150deg,#f3ffed,#dff4e7);box-shadow:0 6px 0 #b5d8c0}
+.action-card:nth-child(3){background:linear-gradient(150deg,#fff7e6,#ffe8cf);box-shadow:0 6px 0 #e8cba8}
+.action-card .action-emoji{font-size:35px;filter:drop-shadow(0 3px 2px #4c3b3622)}
+.action-card:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 9px 0 #c9b9df,0 12px 20px #57406c20}
+.action-card.correct{animation:storybookCorrect .7s ease}
+@keyframes storybookCorrect{0%{transform:scale(1)}45%{transform:scale(1.13) rotate(3deg);filter:drop-shadow(0 0 16px #ffe16b)}100%{transform:scale(1)}}
+@media(max-width:650px){.story-stage{background-position:center}.action-card{min-width:88px;min-height:74px}}
