@@ -251,3 +251,83 @@
 .luna-wrap img{position:relative;z-index:1}
 .luna-speech{color:#59456e}
 @keyframes actorBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+
+
+/* Mobile-first composition correction: make Luna a visible story protagonist */
+#storyStage{
+  position:relative!important;
+  min-height:560px!important;
+  height:clamp(560px,78vw,720px)!important;
+  overflow:hidden!important;
+}
+#lunaWrap{
+  left:2%!important;right:auto!important;bottom:10px!important;
+  width:clamp(190px,32vw,300px)!important;
+  height:82%!important;max-width:42%!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  z-index:30!important;overflow:visible!important;
+}
+#lunaImage{
+  display:block!important;width:100%!important;height:100%!important;
+  max-height:100%!important;object-fit:contain!important;object-position:center bottom!important;
+  transform-origin:center bottom!important;
+  filter:drop-shadow(0 13px 15px #17263d77)!important;
+}
+#lunaWrap .luna-speech{
+  top:5%!important;left:calc(100% + 12px)!important;right:auto!important;
+  width:clamp(190px,27vw,280px)!important;max-width:280px!important;
+  padding:12px 14px!important;text-align:left!important;z-index:32!important;
+}
+#lunaWrap .luna-name{
+  position:absolute!important;bottom:0!important;left:50%!important;
+  transform:translateX(-50%)!important;z-index:33!important;
+  font-size:12px!important;padding:5px 12px!important;border-radius:20px!important;
+  background:#4d376feF!important;color:#fff!important;white-space:nowrap!important;
+}
+#storyStage .storybook-moment{
+  left:auto!important;right:4%!important;top:31%!important;
+  width:clamp(150px,27vw,250px)!important;min-height:145px!important;
+  transform:none!important;z-index:15!important;
+}
+#storyStage .scene-narration{
+  right:2%!important;left:auto!important;bottom:12px!important;
+  max-width:42%!important;z-index:35!important;font-size:12px!important;
+}
+#storyStage .story-actors{z-index:18!important}
+#storyStage .actor{z-index:18!important}
+@media(max-width:680px){
+  #storyStage{height:600px!important;min-height:600px!important}
+  #lunaWrap{
+    left:1%!important;bottom:8px!important;
+    width:clamp(180px,38vw,255px)!important;
+    max-width:44%!important;height:72%!important;
+  }
+  #lunaImage{height:100%!important;width:100%!important}
+  #lunaWrap .luna-speech{
+    top:3%!important;left:calc(100% + 8px)!important;right:auto!important;
+    width:clamp(170px,42vw,245px)!important;max-width:245px!important;
+    padding:9px 10px!important;
+  }
+  #lunaWrap .luna-speech span{font-size:clamp(12px,2.4vw,16px)!important;line-height:1.35!important}
+  #lunaWrap .luna-speech small{font-size:11px!important;line-height:1.35!important}
+  #lunaWrap .luna-name{font-size:11px!important}
+  #storyStage .storybook-moment{
+    right:4%!important;left:auto!important;top:37%!important;
+    width:clamp(135px,38vw,205px)!important;min-height:128px!important;
+    padding:10px!important;
+  }
+  #storyStage .storybook-art{font-size:54px!important}
+  #storyStage .storybook-caption{font-size:11px!important}
+  #storyStage .scene-narration{max-width:44%!important;font-size:10px!important}
+  .story-console{padding:15px!important}
+  .dialogue-copy p{font-size:17px!important;line-height:1.45!important}
+  .dialogue-copy small,.story-direction{font-size:13px!important;line-height:1.5!important}
+  .story-meta{font-size:11px!important}
+  .story-footer{font-size:10px!important}
+}
+@media(max-width:390px){
+  #storyStage{height:570px!important;min-height:570px!important}
+  #lunaWrap{width:39vw!important;max-width:43%!important;height:68%!important}
+  #lunaWrap .luna-speech{width:42vw!important;left:calc(100% + 6px)!important}
+  #storyStage .storybook-moment{width:38vw!important;top:39%!important}
+}
