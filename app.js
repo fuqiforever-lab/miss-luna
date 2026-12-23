@@ -94,6 +94,7 @@ $("gameGrid").addEventListener("click", event => {
   document.querySelectorAll(".game-card").forEach(c => c.classList.remove("correct", "wrong"));
   if (card.dataset.answer === round.word) {
     card.classList.add("correct");
+    earnStar();
     $("gameFeedback").textContent = "🌟 Yes! You got it! High five!";
     $("speechBubble").textContent = round.praise;
     speak(round.praise);
