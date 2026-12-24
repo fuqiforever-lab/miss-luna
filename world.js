@@ -4,6 +4,10 @@ function storyArt(symbol){return String(symbol||"✨");}
 const VOICE_WORKER_URL="https://miss-luna-voice.fuqiforever.workers.dev/";
 let soundOn=true,stars=0,beatIndex=0,voiceId=0,voiceAudio=null,storyStarted=false;
 const voiceCache=new Map();
+let musicCtx=null,musicMaster=null,musicTimer=null,musicStep=0;
+function initSoundscape(){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!musicCtx){musicCtx=new AC();musicMaster=musicCtx.createGain();musicMaster.gain.value=.0001;musicMaster.connect(musicCtx.destination);[[130.81,-4,.10],[196,3,.055],[261.63,0,.035],[329.63,5,.018]].forEach(([f,d,v])=>{const o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type='sine';o.frequency.value=f;o.detune.value=d;g.gain.value=v;o.connect(g);g.connect(musicMaster);o.start();});musicMaster.gain.setTargetAtTime(.16,musicCtx.currentTime,.9);const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];musicTimer=setInterval(()=>{if(!musicCtx||musicCtx.state!=='running'||!soundOn)return;const t=musicCtx.currentTime,o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type='sine';o.frequency.value=notes[musicStep++%notes.length];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.026,t+.16);g.gain.exponentialRampToValueAtTime(.0001,t+2.1);o.connect(g);g.connect(musicMaster);o.start(t);o.stop(t+2.2);},2450);}if(musicCtx.state==='suspended')musicCtx.resume();musicMaster.gain.setTargetAtTime(.16,musicCtx.currentTime,.5);}
+function stopSoundscape(){if(musicCtx&&musicMaster)musicMaster.gain.setTargetAtTime(.0001,musicCtx.currentTime,.18);}
+function playSfx(kind){if(!soundOn)return;initSoundscape();if(!musicCtx)return;const ctx=musicCtx;if(ctx.state==='suspended')ctx.resume();const p={tap:[[660,.07,.045]],correct:[[523,.13,.08],[659,.13,.08],[784,.18,.08],[1047,.34,.07]],wrong:[[330,.16,.055],[277,.24,.05]],magic:[[784,.12,.05],[988,.14,.05],[1318,.28,.06]],rescue:[[523,.12,.07],[659,.12,.07],[784,.12,.07],[1047,.42,.08]],star:[[880,.13,.05],[1175,.16,.05],[1568,.38,.06]]};let at=ctx.currentTime+.015;(p[kind]||p.tap).forEach(([f,d,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='wrong'?'triangle':'sine';o.frequency.setValueAtTime(f,at);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+.018);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+d+.03);at+=d*.82;});}
 const story=[
  {scene:"forest",emoji:"🌲",name:"THE ENCHANTED FOREST",place:"魔法森林 · 黄昏",speaker:"Luna",en:"It was a quiet evening in the Magic Forest. The fireflies were dancing, the flowers were glowing, and the little animals were getting ready for bed.",zh:"这是魔法森林一个安静的夜晚。萤火虫正在跳舞，花朵闪着光，小动物们准备睡觉了。",direction:"Luna 发现森林上空少了一颗最亮的星星。她邀请你一起寻找。",kind:"story",action:"begin"},
  {scene:"forest",emoji:"🌲",name:"THE ENCHANTED FOREST",place:"森林小路 · 奇怪的声音",speaker:"Luna",en:"But wait… look up! The Great Star has disappeared. Oh dear! The forest is getting darker. Did you hear that tiny sound behind the flowers?",zh:"可是等等……抬头看！那颗最重要的星星不见了。森林渐渐暗了下来。你听见花丛后面有细细的声音了吗？",direction:"花丛里传来扑扑的声音。帮 Luna 找到发出声音的小家伙。",questionZh:"你能找到小蝴蝶吗？",questionEn:"Can you find the butterfly?",kind:"find",target:"🦋",options:[["🦋","Butterfly","蝴蝶"],["🐦","Bird","小鸟"],["🐸","Frog","青蛙"]],correct:0,successEn:"A little butterfly! Hello, butterfly! Are you looking for the Great Star too?",successZh:"是一只小蝴蝶！你好呀，小蝴蝶！你也在找那颗星星吗？",feedback:"小蝴蝶说，它看见一颗星星掉进了森林深处。"},
@@ -27,6 +31,7 @@ function paintStorybookMoment(s,success=false){
 }
 
 function playStoryConsequence(kind){
+ playSfx(kind==='rescue'?'rescue':kind==='final'?'star':'magic');
  const stage=$("storyStage");if(!stage)return;
  stage.classList.remove("consequence-rescue","consequence-feed","consequence-star");void stage.offsetWidth;
  const effect=document.createElement("div");effect.className="story-consequence "+(kind==="rescue"?"rescue-release":kind==="feed"?"feed-delight":"star-reveal");
@@ -59,6 +64,7 @@ function renderBeat(){const s=story[beatIndex];setScene(s);setLunaPose(s.kind===
 function makeButton(label,sub){const b=document.createElement("button");b.className="main-action";b.innerHTML=label+' <span>'+sub+'</span>';return b;}
 function startAdventure(){
  if(storyStarted)return;
+ initSoundscape();playSfx('magic');
  storyStarted=true;
  $("storyFeedback").textContent="冒险开始啦！我们出发去寻找星星！";
  // Advance the story synchronously inside the tap handler. Audio must never gate the UI.
@@ -67,7 +73,7 @@ function startAdventure(){
  speakBeat(current).catch(e=>console.warn("Story voice fallback",e));
 }
 function nextBeat(){if(beatIndex<story.length-1){beatIndex++;renderBeat();const s=story[beatIndex];if(s.kind!=="ending")speakBeat(s);}}
-async function choose(n){const s=story[beatIndex],buttons=[...$("interactionZone").querySelectorAll(".action-card")];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");});if(n!==s.correct){$("storyFeedback").textContent="没关系，我们再仔细看看。Luna 会陪着你。";setLuna("我们一起找找看！","Let's look together!","thinking");await speakPair("没关系，我们一起找找看。","Let's look together. Try again!");buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong","correct")});return;}stars++;$("starCount").textContent=stars;const answer=s.options[s.correct];$("storyFeedback").textContent="✨ "+answer[2]+" · "+answer[1];paintStorybookMoment(s,true);storybookMagic(s.kind);playStoryConsequence(s.kind);setLuna(s.successZh,s.successEn,"happy");$("sceneNarration").textContent=s.feedback;const light=$("storyLight");light.classList.remove("burst");void light.offsetWidth;light.classList.add("burst");$("interactionZone").innerHTML="<span class='auto-story'>太棒了！Luna 正在带你进入下一段故事… ✨</span>";await speakPair("答对啦！答案是"+answer[2]+"。","That is correct! The answer is "+answer[1]+".");await speakPair(s.successZh,s.successEn);if(beatIndex<story.length-1){await new Promise(r=>setTimeout(r,900));nextBeat();}}
+async function choose(n){playSfx('tap');const s=story[beatIndex],buttons=[...$("interactionZone").querySelectorAll(".action-card")];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");});if(n!==s.correct){playSfx("wrong");$("storyFeedback").textContent="没关系，我们再仔细看看。Luna 会陪着你。";setLuna("我们一起找找看！","Let's look together!","thinking");await speakPair("没关系，我们一起找找看。","Let's look together. Try again!");buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong","correct")});return;}stars++;playSfx(s.kind==="rescue"?"rescue":s.kind==="final"?"star":"correct");$("starCount").textContent=stars;const answer=s.options[s.correct];$("storyFeedback").textContent="✨ "+answer[2]+" · "+answer[1];paintStorybookMoment(s,true);storybookMagic(s.kind);playStoryConsequence(s.kind);setLuna(s.successZh,s.successEn,"happy");$("sceneNarration").textContent=s.feedback;const light=$("storyLight");light.classList.remove("burst");void light.offsetWidth;light.classList.add("burst");$("interactionZone").innerHTML="<span class='auto-story'>太棒了！Luna 正在带你进入下一段故事… ✨</span>";await speakPair("答对啦！答案是"+answer[2]+"。","That is correct! The answer is "+answer[1]+".");await speakPair(s.successZh,s.successEn);if(beatIndex<story.length-1){await new Promise(r=>setTimeout(r,900));nextBeat();}}
 function finish(){$("finalStars").textContent=stars;$("endingOverlay").classList.add("show");setLuna("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!","happy");speakPair("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!");}
 const LUNA_SPRITES={
   standing:"standing",wave:"greeting",listening:"thinking",curious:"looking_with_magnifier",
@@ -130,7 +136,7 @@ function removeLunaBackdrop(){
 }
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
 
-$("soundToggle").onclick=()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";if(!soundOn){if(voiceAudio)voiceAudio.pause();if("speechSynthesis"in window)speechSynthesis.cancel();$("lunaWrap").classList.remove("talking");$("voiceStatus").textContent="声音已关闭";}else{toast("Luna 的声音已打开");$("voiceStatus").textContent="🔊 Luna's voice";}};
+$("soundToggle").onclick=()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";if(!soundOn){stopSoundscape();if(voiceAudio)voiceAudio.pause();if("speechSynthesis"in window)speechSynthesis.cancel();$("lunaWrap").classList.remove("talking");$("voiceStatus").textContent="声音已关闭";}else{initSoundscape();playSfx("magic");toast("森林音乐和音效已打开");$("voiceStatus").textContent="Luna voice + forest music";}};
 $("replayChapter").onclick=()=>{$("endingOverlay").classList.remove("show");stars=0;beatIndex=0;storyStarted=false;$("starCount").textContent="0";renderBeat();};
 renderBeat();removeLunaBackdrop();
 let idlePose=0;
