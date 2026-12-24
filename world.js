@@ -1,4 +1,6 @@
 const $=id=>document.getElementById(id);
+// Lightweight renderer for story symbols. This function must exist before the first renderBeat().
+function storyArt(symbol){return String(symbol||"✨");}
 const VOICE_WORKER_URL="https://miss-luna-voice.fuqiforever.workers.dev/";
 let soundOn=true,stars=0,beatIndex=0,voiceId=0,voiceAudio=null,storyStarted=false;
 const voiceCache=new Map();
@@ -64,7 +66,7 @@ function startAdventure(){
  const current=story[beatIndex];
  speakBeat(current).catch(e=>console.warn("Story voice fallback",e));
 }
-function nextBeat(){if(beatIndex<story.length-1){beatIndex++;renderBeat();removeLunaBackdrop();const s=story[beatIndex];if(s.kind!=="ending")speakBeat(s);}}
+function nextBeat(){if(beatIndex<story.length-1){beatIndex++;renderBeat();const s=story[beatIndex];if(s.kind!=="ending")speakBeat(s);}}
 async function choose(n){const s=story[beatIndex],buttons=[...$("interactionZone").querySelectorAll(".action-card")];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");});if(n!==s.correct){$("storyFeedback").textContent="没关系，我们再仔细看看。Luna 会陪着你。";setLuna("我们一起找找看！","Let's look together!","thinking");await speakPair("没关系，我们一起找找看。","Let's look together. Try again!");buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong","correct")});return;}stars++;$("starCount").textContent=stars;const answer=s.options[s.correct];$("storyFeedback").textContent="✨ "+answer[2]+" · "+answer[1];paintStorybookMoment(s,true);storybookMagic(s.kind);playStoryConsequence(s.kind);setLuna(s.successZh,s.successEn,"happy");$("sceneNarration").textContent=s.feedback;const light=$("storyLight");light.classList.remove("burst");void light.offsetWidth;light.classList.add("burst");$("interactionZone").innerHTML="<span class='auto-story'>太棒了！Luna 正在带你进入下一段故事… ✨</span>";await speakPair("答对啦！答案是"+answer[2]+"。","That is correct! The answer is "+answer[1]+".");await speakPair(s.successZh,s.successEn);if(beatIndex<story.length-1){await new Promise(r=>setTimeout(r,900));nextBeat();}}
 function finish(){$("finalStars").textContent=stars;$("endingOverlay").classList.add("show");setLuna("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!","happy");speakPair("你太棒啦！谢谢你，小小朋友！","You were wonderful! Thank you, little friend!");}
 const LUNA_SPRITES={
@@ -72,7 +74,7 @@ const LUNA_SPRITES={
   thinking:"thinking",pointing:"pointing",happy:"celebrating",celebrate:"celebrating",
   rescue:"kneeling",running:"running",map:"reading_map",star:"showing_star",friend:"hugging_rabbit"
 };
-const LUNA_FALLBACK="file_0000000034c881f590cef7c8f1c3efda.png";
+const LUNA_FALLBACK="assets/luna/luna_pointing.png";
 let lunaSpriteReady=false;
 function setLunaPose(pose){
   const wrap=$("lunaWrap"),img=$("lunaImage"),key=LUNA_SPRITES[pose]||"standing";
@@ -83,8 +85,8 @@ function setLunaPose(pose){
   if(img.dataset.pose===key)return;
   img.dataset.pose=key;
   wrap.classList.add("pose-loading");
-  img.onload=()=>{wrap.classList.remove("pose-loading");img.dataset.keyed="";img.dataset.keying="";removeLunaBackdrop();};
-  img.onerror=()=>{img.onerror=null;img.onload=null;wrap.classList.remove("pose-loading");img.dataset.pose="fallback";img.dataset.keyed="";img.dataset.keying="";img.onload=()=>{img.onload=null;removeLunaBackdrop();};img.src=LUNA_FALLBACK;};
+  img.onload=()=>{wrap.classList.remove("pose-loading");};
+  img.onerror=()=>{img.onerror=null;img.onload=null;wrap.classList.remove("pose-loading");img.dataset.pose="fallback";img.src=LUNA_FALLBACK;};
   img.src=src;
 }
 function removeLunaBackdrop(){
