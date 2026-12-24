@@ -517,3 +517,46 @@
  .interaction-zone button{font-size:clamp(16px,1.5vw,21px)}
  .action-card{min-height:150px}
 }
+
+
+/* Stronger character scale requested: approximately 2x current on phones */
+@media (max-width: 760px) and (orientation:portrait){
+ #storyStage #lunaWrap{
+  width:58vw!important;max-width:62%!important;
+  height:96%!important;left:0!important;bottom:0!important;
+  overflow:visible!important;z-index:46!important;
+ }
+ #storyStage #lunaImage{
+  width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:scale(1.9)!important;transform-origin:left bottom!important;
+ }
+ #storyStage .luna-speech{
+  left:calc(100% + 12px)!important;
+  max-width:34vw!important;z-index:48!important;
+ }
+ #storyStage .luna-name{z-index:49!important}
+}
+@media (max-width: 760px) and (orientation:landscape){
+ #storyStage #lunaWrap{
+  width:42vw!important;max-width:45%!important;
+  height:96%!important;left:0!important;bottom:0!important;
+  overflow:visible!important;z-index:46!important;
+ }
+ #storyStage #lunaImage{
+  width:100%!important;height:100%!important;
+  transform:scale(1.65)!important;transform-origin:left bottom!important;
+  object-fit:contain!important;object-position:center bottom!important;
+ }
+}
+@media (min-width:761px){
+ #storyStage #lunaWrap{
+  width:clamp(390px,42vw,560px)!important;
+  max-width:48%!important;height:98%!important;
+  z-index:46!important;
+ }
+ #storyStage #lunaImage{
+  transform:scale(1.45)!important;transform-origin:left bottom!important;
+ }
+}
