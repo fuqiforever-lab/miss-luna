@@ -399,3 +399,13 @@
  .action-card .action-emoji svg{width:58px;height:56px}
  .action-card{min-height:116px;padding:8px 5px}
 }
+
+.story-consequence img.fox-escape{
+ position:absolute;left:50%;top:42%;width:clamp(145px,24vw,270px);
+ height:auto;max-height:48%;object-fit:contain;z-index:4;
+ filter:drop-shadow(0 14px 12px #281c3266);
+ animation:foxLeap 2.15s cubic-bezier(.2,.8,.25,1) both;
+}
+@media(max-width:680px){
+ .story-consequence img.fox-escape{left:48%;top:46%;width:clamp(132px,38vw,205px);max-height:42%}
+}
