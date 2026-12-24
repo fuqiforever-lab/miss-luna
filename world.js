@@ -58,13 +58,11 @@ function makeButton(label,sub){const b=document.createElement("button");b.classN
 function startAdventure(){
  if(storyStarted)return;
  storyStarted=true;
- const zone=$("interactionZone");
- zone.innerHTML="<span class='auto-story'>Luna 正在讲述故事… ✨</span>";
- $("storyFeedback").textContent="冒险开始啦！正在进入森林……";
- let advanced=false;
- const advance=()=>{if(advanced||!storyStarted||beatIndex!==0)return;advanced=true;nextBeat();};
- // Voice is optional: never let a slow audio server block the child's adventure.
- Promise.race([speakBeat(story[0]).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,4200))]).then(advance);
+ $("storyFeedback").textContent="冒险开始啦！我们出发去寻找星星！";
+ // Advance the story synchronously inside the tap handler. Audio must never gate the UI.
+ nextBeat();
+ const current=story[beatIndex];
+ speakBeat(current).catch(e=>console.warn("Story voice fallback",e));
 }
 function nextBeat(){if(beatIndex<story.length-1){beatIndex++;renderBeat();removeLunaBackdrop();const s=story[beatIndex];if(s.kind!=="ending")speakBeat(s);}}
 async function choose(n){const s=story[beatIndex],buttons=[...$("interactionZone").querySelectorAll(".action-card")];buttons.forEach((b,i)=>{b.disabled=true;if(i===s.correct)b.classList.add("correct");else if(i===n)b.classList.add("wrong");});if(n!==s.correct){$("storyFeedback").textContent="没关系，我们再仔细看看。Luna 会陪着你。";setLuna("我们一起找找看！","Let's look together!","thinking");await speakPair("没关系，我们一起找找看。","Let's look together. Try again!");buttons.forEach(b=>{b.disabled=false;b.classList.remove("wrong","correct")});return;}stars++;$("starCount").textContent=stars;const answer=s.options[s.correct];$("storyFeedback").textContent="✨ "+answer[2]+" · "+answer[1];paintStorybookMoment(s,true);storybookMagic(s.kind);playStoryConsequence(s.kind);setLuna(s.successZh,s.successEn,"happy");$("sceneNarration").textContent=s.feedback;const light=$("storyLight");light.classList.remove("burst");void light.offsetWidth;light.classList.add("burst");$("interactionZone").innerHTML="<span class='auto-story'>太棒了！Luna 正在带你进入下一段故事… ✨</span>";await speakPair("答对啦！答案是"+answer[2]+"。","That is correct! The answer is "+answer[1]+".");await speakPair(s.successZh,s.successEn);if(beatIndex<story.length-1){await new Promise(r=>setTimeout(r,900));nextBeat();}}
@@ -85,7 +83,7 @@ function setLunaPose(pose){
   if(img.dataset.pose===key)return;
   img.dataset.pose=key;
   wrap.classList.add("pose-loading");
-  img.onload=()=>wrap.classList.remove("pose-loading");
+  img.onload=()=>{wrap.classList.remove("pose-loading");img.dataset.keyed="";img.dataset.keying="";removeLunaBackdrop();};
   img.onerror=()=>{img.onerror=null;img.onload=null;wrap.classList.remove("pose-loading");img.dataset.pose="fallback";img.dataset.keyed="";img.dataset.keying="";img.onload=()=>{img.onload=null;removeLunaBackdrop();};img.src=LUNA_FALLBACK;};
   img.src=src;
 }
