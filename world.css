@@ -560,3 +560,37 @@
   transform:scale(1.45)!important;transform-origin:left bottom!important;
  }
 }
+
+/* Story Q&A integrated directly into the illustrated scene */
+#storyStage .story-direction{position:absolute!important;z-index:52!important;left:auto!important;right:4%!important;top:19%!important;width:min(47%,520px)!important;max-width:47%!important;margin:0!important;padding:12px 18px!important;border:2px solid #fff2c7!important;border-radius:22px 22px 22px 8px!important;background:linear-gradient(135deg,#fff9e8ed,#fff0d9e8)!important;box-shadow:0 8px 22px #3d2b4a35,inset 0 1px #fff!important;color:#624b70!important;font-size:clamp(13px,1.7vw,19px)!important;font-weight:900!important;line-height:1.45!important;backdrop-filter:blur(5px)}
+#storyStage .interaction-zone{position:absolute!important;z-index:54!important;left:auto!important;right:3%!important;bottom:4%!important;width:min(51%,570px)!important;min-height:0!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(7px,1.2vw,14px)!important;flex-wrap:wrap!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#storyStage .interaction-zone .action-card{flex:1 1 42%!important;min-width:0!important;min-height:clamp(78px,12vw,118px)!important;border:2px solid #fff9e9!important;border-radius:20px!important;padding:8px 9px!important;gap:4px!important;background:linear-gradient(145deg,#fffdf3ed,#f8e9c9ed)!important;box-shadow:0 7px 0 #9b775255,0 10px 20px #33243b38!important;color:#624b70!important}
+#storyStage .interaction-zone .action-card:nth-child(2n){background:linear-gradient(145deg,#f4fff4ed,#d9f0dfed)!important}
+#storyStage .interaction-zone .action-card:nth-child(3n){background:linear-gradient(145deg,#fff7e9ed,#f7dfc4ed)!important}
+#storyStage .interaction-zone .action-card .action-emoji{font-size:clamp(28px,4vw,44px)!important}
+#storyStage .interaction-zone .action-card b{font-size:clamp(12px,1.4vw,16px)!important}
+#storyStage .interaction-zone .action-card small{font-size:clamp(10px,1vw,12px)!important;color:#927b88!important}
+#storyStage .interaction-zone .main-action{min-height:clamp(52px,7vw,72px)!important;padding:13px 24px!important;border:2px solid #fff2c7!important;border-radius:30px!important;font-size:clamp(14px,1.5vw,18px)!important;box-shadow:0 6px 0 #674a9c,0 10px 24px #30213b44!important}
+#storyStage .interaction-zone .main-action span{font-size:10px!important}
+#storyStage .interaction-zone .action-card.correct{animation:storybookAnswerCorrect .65s ease both!important}
+#storyStage .interaction-zone .action-card.wrong{animation:storybookAnswerWrong .42s ease both!important}
+@keyframes storybookAnswerCorrect{0%{transform:scale(1)}45%{transform:scale(1.12) rotate(-2deg);filter:drop-shadow(0 0 16px #fff08a)}100%{transform:scale(1.04)}}
+@keyframes storybookAnswerWrong{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+@media(max-width:760px) and (orientation:portrait){
+ #storyStage .story-direction{top:16%!important;right:3%!important;width:43%!important;max-width:43%!important;padding:9px 11px!important;font-size:12px!important}
+ #storyStage .interaction-zone{right:3%!important;bottom:3%!important;width:47%!important;gap:7px!important}
+ #storyStage .interaction-zone .action-card{flex-basis:44%!important;min-height:83px!important;padding:6px!important;border-radius:15px!important}
+ #storyStage .interaction-zone .action-card .action-emoji{font-size:29px!important}
+ #storyStage .interaction-zone .action-card b{font-size:11px!important}
+ #storyStage .interaction-zone .action-card small{font-size:9px!important}
+}
+@media(max-width:760px) and (orientation:landscape){
+ #storyStage .story-direction{top:10%!important;right:3%!important;width:40%!important;max-width:40%!important;font-size:12px!important;padding:7px 10px!important}
+ #storyStage .interaction-zone{right:3%!important;bottom:2%!important;width:48%!important;gap:6px!important}
+ #storyStage .interaction-zone .action-card{min-height:65px!important;padding:5px!important;flex-basis:43%!important}
+ #storyStage .interaction-zone .action-card .action-emoji{font-size:25px!important}
+}
+@media(min-width:761px){
+ #storyStage .story-direction{right:5%!important;top:16%!important;width:43%!important}
+ #storyStage .interaction-zone{right:4%!important;bottom:4%!important;width:48%!important}
+}
