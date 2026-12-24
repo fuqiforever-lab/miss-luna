@@ -409,3 +409,21 @@
 @media(max-width:680px){
  .story-consequence img.fox-escape{left:48%;top:46%;width:clamp(132px,38vw,205px);max-height:42%}
 }
+
+/* Luna enlarged to match the approved storybook reference */
+#lunaWrap{left:1%!important;right:auto!important;bottom:4px!important;width:clamp(250px,38vw,350px)!important;max-width:46%!important;height:91%!important;z-index:34!important}
+#lunaImage{width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 16px 18px #17263d66)!important}
+#lunaWrap .luna-speech{left:calc(100% + 12px)!important;right:auto!important;width:clamp(190px,27vw,285px)!important}
+@media(max-width:680px){
+ #storyStage{height:620px!important;min-height:620px!important}
+ #lunaWrap{left:0!important;bottom:5px!important;width:clamp(245px,46vw,320px)!important;max-width:48%!important;height:86%!important}
+ #lunaImage{height:100%!important;width:100%!important}
+ #lunaWrap .luna-speech{top:3%!important;left:calc(100% + 7px)!important;width:clamp(165px,39vw,250px)!important;max-width:250px!important;padding:9px 11px!important}
+ #storyStage .storybook-moment{top:39%!important;right:3%!important;width:clamp(128px,34vw,190px)!important;min-height:120px!important}
+ #storyStage .scene-narration{max-width:42%!important}
+}
+@media(max-width:390px){
+ #storyStage{height:590px!important;min-height:590px!important}
+ #lunaWrap{width:47vw!important;max-width:49%!important;height:83%!important}
+ #lunaWrap .luna-speech{width:39vw!important;left:calc(100% + 5px)!important}
+}
