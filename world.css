@@ -700,3 +700,15 @@
  #storyStage{min-height:580px!important}
  #storyStage #lunaWrap{width:40%!important;height:94%!important}
 }
+
+
+/* Use the uploaded high-detail storybook forest artwork as the real stage background */
+#storyStage.forest{
+ background-image:linear-gradient(180deg,#21163b12 0%,#21163b08 58%,#17251b22 100%),url("assets/storybook/miss-luna-forest-rescue-background(1).webp")!important;
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+#storyStage.forest .mountains,
+#storyStage.forest .tree-line,
+#storyStage.forest .sky-glow,
+#storyStage.forest .ground-glow{display:none!important}
+#storyStage.forest:before{background:linear-gradient(180deg,#23153a12 0%,transparent 55%,#17251b1c 100%)!important;mix-blend-mode:normal!important}
